@@ -35,7 +35,7 @@ if not exist ".env" (
   >> ".env" echo API_PORT=3002
   >> ".env" echo ANALYTICS_ADMIN_PASSWORD=!ADMIN_PASSWORD!
   >> ".env" echo ALLOWED_ORIGINS=http://127.0.0.1:8081,http://localhost:8081
-  >> ".env" echo MINIMUM_CITATION_COUNT=60
+  >> ".env" echo MINIMUM_CITATION_COUNT=93
 )
 
 for /f "tokens=1,* delims==" %%A in ('findstr /b "FRONTEND_PORT=" .env') do set "FRONTEND_PORT=%%B"

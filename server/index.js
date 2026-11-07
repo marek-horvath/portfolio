@@ -10,10 +10,10 @@ const scholarUrl =
   "https://scholar.google.com/citations?user=9q0s2u4AAAAJ&hl=en&oi=ao";
 const refreshIntervalMs = Number(process.env.REFRESH_INTERVAL_MS || 6 * 60 * 60 * 1000);
 const requestTimeoutMs = Number(process.env.REQUEST_TIMEOUT_MS || 20000);
-const configuredMinimumCitationCount = Number(process.env.MINIMUM_CITATION_COUNT || 60);
+const configuredMinimumCitationCount = Number(process.env.MINIMUM_CITATION_COUNT || 93);
 const minimumCitationCount = Number.isFinite(configuredMinimumCitationCount)
   ? configuredMinimumCitationCount
-  : 60;
+  : 93;
 const allowedOrigins = (process.env.ALLOWED_ORIGINS || "*")
   .split(",")
   .map((origin) => origin.trim())

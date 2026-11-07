@@ -80,6 +80,23 @@ Current blog sections:
 - Hackathons
 - Photos
 
+## Page construction intro
+
+The first viewport is revealed by a local, independently implemented cursor
+animation. Settings live in `src/utils/swarm/config.js`: `duration` (3000–5000
+ms), desktop/mobile cursor counts, `enabled`, and `firstVisitOnly`. The default
+intro runs once per browser session and respects reduced-motion preferences.
+The corner control replays it; Skip, Escape, scrolling, resizing, or interacting
+with the page ends it immediately.
+
+Use `/portfolio/?swarm=replay` to replay on each load while previewing, or
+`/portfolio/?swarm=off` to compare the finished layout. The controller animates
+the existing DOM using temporary clipping; it restores its inline styles after
+completion or cancellation. Its visual references are
+[Swarm](https://califa.github.io/swarm-site/) and
+[Swarm Rebuild](https://github.com/DhvanilPatel/swarm-cursors); their code and
+assets are not incorporated.
+
 ## Project catalog
 
 The bilingual project catalog is maintained in `src/data/projects.json`, with

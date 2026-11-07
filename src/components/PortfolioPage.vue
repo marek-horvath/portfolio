@@ -1,5 +1,5 @@
 <template>
-  <div class="portfolio-wrapper">
+  <div ref="portfolioRoot" class="portfolio-wrapper" :class="{ 'swarm-preparing': swarmPending }">
     <!-- Background particles -->
     <div id="particles-js" aria-hidden="true"></div>
 
@@ -251,6 +251,7 @@
         </nav>
       </footer>
     </div>
+    <SwarmIntro :get-root="getSwarmRoot" :initial-play="swarmPending" :language="language" @ready="swarmPending = false" />
   </div>
 </template>
 
@@ -264,6 +265,8 @@ import HobbiesTab from "./tabs/HobbiesTab.vue";
 import OtherActivitiesTab from "./tabs/OtherActivitiesTab.vue";
 import TeachingTab from "./tabs/TeachingTab.vue";
 import { trackClick } from "../utils/analytics";
+import SwarmIntro from "./SwarmIntro.vue";
+import { shouldPlaySwarm } from "../utils/swarm/config";
 
 const SUPPORTED_LANGUAGES = ["sk", "en"];
 const LANGUAGE_STORAGE_KEY = "portfolio-language-v3";
@@ -289,7 +292,7 @@ const pageCopy = {
     menuLabel: "Open section menu",
     blogLabel: "Blog",
     lastUpdatedLabel: "Last updated:",
-    lastUpdated: "October 24, 2026",
+    lastUpdated: "November 7, 2026",
     footerLinksLabel: "Footer links",
     emailLabel: "Email",
     emailLinkLabel: "Send email",
@@ -330,7 +333,7 @@ const pageCopy = {
     menuLabel: "Otvoriť menu sekcií",
     blogLabel: "Blog",
     lastUpdatedLabel: "Posledná aktualizácia:",
-    lastUpdated: "24. októbra 2026",
+    lastUpdated: "7. novembra 2026",
     footerLinksLabel: "Odkazy v pätičke",
     emailLabel: "Email",
     emailLinkLabel: "Poslať email",
@@ -367,6 +370,7 @@ function getInitialLanguage() {
 export default {
   name: "MinimalPortfolio",
   components: {
+    SwarmIntro,
     PublicationsTab,
     WorkTab,
     ProjectsTab,
@@ -377,6 +381,7 @@ export default {
   },
   data() {
     return {
+      swarmPending: shouldPlaySwarm(),
       language: getInitialLanguage(),
       languageOptions: [
         { code: "sk", label: "SK" },
@@ -442,6 +447,7 @@ export default {
     clearTimeout(this.copyTimeout);
   },
   methods: {
+    getSwarmRoot() { return this.$refs.portfolioRoot; },
     updateViewport() {
       this.isMobileViewport = window.innerWidth <= 768;
     },
@@ -541,6 +547,12 @@ export default {
 }
 
 /* Make text unselectable */
+.swarm-preparing .portfolio-content { opacity: 0 !important; }
+.portfolio-wrapper.swarm-preparing,
+.portfolio-wrapper[data-swarm-building] { background: #eef6ff; }
+.swarm-preparing #particles-js,
+[data-swarm-building] #particles-js { opacity: 0; }
+
 .unselectable {
   -webkit-user-select: none;
   -moz-user-select: none;

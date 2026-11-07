@@ -375,7 +375,7 @@ const publicationsCopy = {
 
 const productionScholarApiUrl =
   "https://portfolio-scholar-api.167.233.132.16.sslip.io/api/scholar-metrics";
-const minimumScholarCitations = 60;
+const minimumScholarCitations = 93;
 
 export default {
   name: "PublicationsTab",
