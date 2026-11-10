@@ -66,7 +66,7 @@
 </template>
 
 <script>
-import { Activity, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Code2, ExternalLink, Gamepad2, Github, Globe, Layers, LockKeyhole, Maximize2, Minimize2, Monitor, X } from "@lucide/vue";
+import { Activity, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Code2, ExternalLink, Gamepad2, GitFork as Github, Globe, Layers, LockKeyhole, Maximize2, Minimize2, Monitor, X } from "@lucide/vue";
 import projects from "../../data/projects.json";
 import { getProjectDetails } from "../../data/projectDetails";
 import { trackClick } from "../../utils/analytics";
@@ -105,7 +105,7 @@ const copy = {
   }
 };
 const categoryIds = ["tools", "systems", "games", "websites"];
-const projectOrder = ["athena", "python-course", "workspace-manager", "monitoring", "bandito-signal", "programmers-day", "neurologia", "hraj-sk", "fei-rozvrh", "workweek", "guess-who", "seug", "football-predictions", "slovakdle", "cnk", "krajcirstvo", "revik", "algoritmization"];
+const projectOrder = ["athena", "python-course", "workspace-manager", "monitoring", "bandito-signal", "programmers-day", "city-tycoon", "neurologia", "hraj-sk", "family-tree", "fei-rozvrh", "workweek", "guess-who", "seug", "football-predictions", "slovakdle", "cnk", "krajcirstvo", "revik", "algoritmization"];
 
 export default {
   name: "ProjectsTab",

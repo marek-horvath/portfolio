@@ -1,5 +1,37 @@
 [
   {
+    "id": "city-tycoon",
+    "category": "games",
+    "featured": false,
+    "name": { "sk": "City Tycoon", "en": "City Tycoon" },
+    "description": {
+      "sk": "Stolová hra v prehliadači inšpirovaná Monopoly, so slovenskými mestami, 3D herným plánom a hrou online, proti počítaču alebo vo dvojici na jednom počítači.",
+      "en": "A Monopoly-inspired browser board game featuring Slovak cities, a 3D board, online play, computer opponents and local two-player matches."
+    },
+    "technologies": ["React", "WebGL", "Socket.IO"],
+    "url": "https://monopoly-neon.vercel.app/",
+    "repository": null,
+    "images": ["city-tycoon.webp", "city-tycoon-game.webp"],
+    "archived": false,
+    "access": "public"
+  },
+  {
+    "id": "family-tree",
+    "category": "systems",
+    "featured": false,
+    "name": { "sk": "Interaktívny rodokmeň", "en": "Interactive Family Tree" },
+    "description": {
+      "sk": "Rodinná mapa na prehliadanie generácií a príbuzenských vzťahov, s vyhľadávaním, detailmi osôb, rozlíšením neistých väzieb a importom či exportom záloh.",
+      "en": "A family map for exploring generations and relationships, with search, person details, uncertain-link indicators and backup import and export."
+    },
+    "technologies": ["JavaScript", "HTML", "CSS", "SVG", "Canvas"],
+    "url": null,
+    "repository": null,
+    "images": ["family-tree.webp"],
+    "archived": false,
+    "access": "private"
+  },
+  {
     "id": "workspace-manager",
     "category": "tools",
     "featured": true,

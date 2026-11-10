@@ -46,6 +46,10 @@
                 <br />
                 <strong>{{ section.venueLabel }}:</strong> {{ publication.venue }}
               </template>
+              <template v-if="publication.year">
+                <br />
+                <strong>{{ copy.yearLabel }}:</strong> {{ publication.year }}
+              </template>
               <template v-if="publication.doi">
                 <br />
                 <strong>DOI:</strong>
@@ -224,15 +228,12 @@ const publicationSections = [
         doi: "http://dx.doi.org/10.18267/j.aip.283"
       },
       {
-        title: "Benchmarking AI Models for Grading Computer Science Assignments Across Multiple Domains",
+        title: "Benchmarking AI Models for Grading CS Assignments Across Multiple Domains",
         authors: ["Marek Horváth", "Lukáš Tomaščík", "Nikola Geciová", "Norbert Ádám", "Emília Pietriková"],
-        venue: "Acta Polytechnica Hungarica"
-      },
-      {
-        title: "Bridging Behavioral Biometrics and Source Code Stylometry: A Survey of Programmer Attribution Research",
-        authors: ["Marek Horváth", "Diomidis Spinellis", "Emília Pietriková"],
-        doi: "https://doi.org/10.48550/arXiv.2603.11150",
-        status: "In review"
+        venue: "Acta Polytechnica Hungarica, 23(5), 207–226",
+        year: 2026,
+        url: "https://acta.uni-obuda.hu/Horvath_Tomascik_Geciova_Adam_Pietrikova_169.pdf",
+        urlLabel: "Full text (PDF)"
       },
       {
         title: "Profiling Programmer Proficiency Using Static Analysis",
@@ -252,47 +253,57 @@ const publicationSections = [
         venue: "Acta Electrotechnica et Informatica"
       },
       {
-        title: "Large Language Models for Automated Assessment and Feedback in Computer Science and Engineering Education",
-        authors: ["Nikola Tomaščíková", "Marek Horváth", "Lukáš Tomaščík", "Lenka Bubeňková"],
-        venue: "Acta Electrotechnica et Informatica",
-        status: "In review"
+        title: "Introducing TAIPO, an AI-Based Product Owner Assistant for Vibe Coding",
+        authors: ["Gábor Kusper", "Judit Szabó", "Márk Szabó", "Ádám Kovács", "Tibor Tajti", "Csaba Szabó", "Ján Perháč", "Marek Horváth", "Branislaw Sobota"],
+        venue: "Annales Mathematicae et Informaticae, 63, 73–87",
+        year: 2026,
+        doi: "https://doi.org/10.33039/ami.2026.06.005"
       }
     ]
   },
   {
-    title: "Non-Scopus Conferences",
-    venueLabel: "Conference",
+    title: "Preprints",
+    venueLabel: "Repository",
     items: [
       {
-        title: "Introducing TAIPO, an AI-Based Product Owner Assistant for Vibe Coding",
-        authors: ["Gábor Kusper", "Judit Szabó", "Márk Szabó", "Ádám Kovács", "Tibor Tajti", "Csaba Szabó", "Ján Perháč", "Marek Horváth", "Branislav Sobota"],
-        venue: "ICAI 2026",
-        url: "https://icai.uni-eszterhazy.hu/2026/abstracts/ICAI_2026_abstract_44.pdf"
+        title: "Source Code Authorship Attribution Does Not Generalize from Competitions to Classrooms",
+        authors: ["Serhii Yemets", "Marek Horváth"],
+        venue: "arXiv",
+        year: 2026,
+        doi: "https://doi.org/10.48550/arXiv.2608.00227",
+        url: "https://arxiv.org/abs/2608.00227",
+        urlLabel: "arXiv:2608.00227",
+        status: "Preprint"
       },
       {
-        title: "Stylistic Patterns in Source Code as Behavioral Biometric Markers for Programmer Identification",
-        authors: ["Marek Horváth"],
-        venue: "SCYR 2024 (Scientific Conference of Young Researchers)",
-        url: "https://scyr.fei.tuke.sk/index.php/proceedings/",
-        isbn: "978-80-553-3474-5"
+        title: "Evaluating Semantic and Quality-Aware Retrieval for Source Code Repositories",
+        authors: ["Marek Horváth", "Emília Pietriková"],
+        venue: "arXiv",
+        year: 2026,
+        doi: "https://doi.org/10.48550/arXiv.2607.09161",
+        url: "https://arxiv.org/abs/2607.09161",
+        urlLabel: "arXiv:2607.09161",
+        status: "Preprint"
       },
       {
-        title: "Programmer Identification Based on Source Code Stylometric Analysis and Behavioral Biometrics",
+        title: "Evaluating Static and Process Evidence for Code Authorship in Programming Education",
         authors: ["Marek Horváth"],
-        venue: "SCYR 2025 (Scientific Conference of Young Researchers)",
-        url: "https://scyr.fei.tuke.sk/index.php/proceedings/"
+        venue: "arXiv",
+        year: 2026,
+        doi: "https://doi.org/10.48550/arXiv.2607.07400",
+        url: "https://arxiv.org/abs/2607.07400",
+        urlLabel: "arXiv:2607.07400",
+        status: "Preprint"
       },
       {
-        title: "Decomposing the Programmer Attribution Problem in Educational Source Code",
-        authors: ["Marek Horváth"],
-        venue: "SCYR 2026 (Scientific Conference of Young Researchers)",
-        url: "https://scyr.fei.tuke.sk/index.php/proceedings/"
-      },
-      {
-        title: "Towards Reliable Programmer Attribution in Educational Source Code",
-        authors: ["Marek Horváth"],
-        venue: "30th International Student Scientific Conference Poster 2026",
-        url: "https://poster2026.sciencesconf.org/data/pages/Proceedings_Poster2026.pdf"
+        title: "Bridging Behavioral Biometrics and Source Code Stylometry: A Survey of Programmer Attribution",
+        authors: ["Marek Horváth", "Emília Pietriková", "Diomidis Spinellis"],
+        venue: "arXiv",
+        year: 2026,
+        doi: "https://doi.org/10.48550/arXiv.2603.11150",
+        url: "https://arxiv.org/abs/2603.11150",
+        urlLabel: "arXiv:2603.11150",
+        status: "Preprint · In review"
       }
     ]
   },
@@ -319,6 +330,49 @@ const publicationSections = [
         url: "https://eei.fei.tuke.sk/wp-content/uploads/2025/07/EEI_16.pdf"
       }
     ]
+  },
+  {
+    title: "Under Review",
+    venueLabel: "Journal",
+    items: [
+      {
+        title: "Large Language Models for Automated Assessment and Feedback in Computer Science and Engineering Education",
+        authors: ["Nikola Tomaščíková", "Marek Horváth", "Lukáš Tomaščík", "Lenka Bubeňková"],
+        venue: "Acta Electrotechnica et Informatica",
+        status: "In review"
+      }
+    ]
+  },
+  {
+    title: "Non-Scopus Conferences",
+    venueLabel: "Conference",
+    items: [
+      {
+        title: "Stylistic Patterns in Source Code as Behavioral Biometric Markers for Programmer Identification",
+        authors: ["Marek Horváth"],
+        venue: "SCYR 2024 (Scientific Conference of Young Researchers)",
+        url: "https://scyr.fei.tuke.sk/index.php/proceedings/",
+        isbn: "978-80-553-3474-5"
+      },
+      {
+        title: "Programmer Identification Based on Source Code Stylometric Analysis and Behavioral Biometrics",
+        authors: ["Marek Horváth"],
+        venue: "SCYR 2025 (Scientific Conference of Young Researchers)",
+        url: "https://scyr.fei.tuke.sk/index.php/proceedings/"
+      },
+      {
+        title: "Decomposing the Programmer Attribution Problem in Educational Source Code",
+        authors: ["Marek Horváth"],
+        venue: "SCYR 2026 (Scientific Conference of Young Researchers)",
+        url: "https://scyr.fei.tuke.sk/index.php/proceedings/"
+      },
+      {
+        title: "Towards Reliable Programmer Attribution in Educational Source Code",
+        authors: ["Marek Horváth"],
+        venue: "30th International Student Scientific Conference Poster 2026",
+        url: "https://poster2026.sciencesconf.org/data/pages/Proceedings_Poster2026.pdf"
+      }
+    ]
   }
 ];
 
@@ -328,6 +382,7 @@ const publicationsCopy = {
     authorLabel: "Author",
     authorsLabel: "Authors",
     statusLabel: "Status",
+    yearLabel: "Year",
     metricsTitle: "Google Scholar citations",
     updatedLabel: "updated",
     locale: "en-US",
@@ -336,15 +391,20 @@ const publicationsCopy = {
     sectionTitles: {
       "Scopus-Indexed Conferences": "Scopus-Indexed Conferences",
       Journals: "Journals",
+      Preprints: "Preprints",
+      "Under Review": "Under Review",
       "Non-Scopus Conferences": "Non-Scopus Conferences",
       "Non-Scopus Journals": "Non-Scopus Journals"
     },
     venueLabels: {
       Conference: "Conference",
-      Journal: "Journal"
+      Journal: "Journal",
+      Repository: "Repository"
     },
     statuses: {
-      "In review": "In review"
+      "In review": "In review",
+      Preprint: "Preprint",
+      "Preprint · In review": "Preprint · In review"
     }
   },
   sk: {
@@ -352,6 +412,7 @@ const publicationsCopy = {
     authorLabel: "Autor",
     authorsLabel: "Autori",
     statusLabel: "Stav",
+    yearLabel: "Rok",
     metricsTitle: "Citácie Google Scholar",
     updatedLabel: "aktualizované",
     locale: "sk-SK",
@@ -360,15 +421,20 @@ const publicationsCopy = {
     sectionTitles: {
       "Scopus-Indexed Conferences": "Konferencie indexované v Scopuse",
       Journals: "Časopisy",
+      Preprints: "Preprinty",
+      "Under Review": "V recenznom konaní",
       "Non-Scopus Conferences": "Konferencie mimo Scopusu",
       "Non-Scopus Journals": "Časopisy mimo Scopusu"
     },
     venueLabels: {
       Conference: "Konferencia",
-      Journal: "Časopis"
+      Journal: "Časopis",
+      Repository: "Repozitár"
     },
     statuses: {
-      "In review": "V recenznom konaní"
+      "In review": "V recenznom konaní",
+      Preprint: "Preprint",
+      "Preprint · In review": "Preprint · V recenznom konaní"
     }
   }
 };

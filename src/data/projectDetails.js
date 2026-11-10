@@ -1,5 +1,18 @@
 // Each entry pairs Slovak and English descriptions of the same verified scope.
 const details = {
+  "city-tycoon": {
+    type: ["Stolová hra v prehliadači", "Browser board game"],
+    solution: ["Nákup miest a správa herných peňazí na priestorovom hernom pláne so slovenskými lokalitami. Hra ponúka online režim, súpera riadeného počítačom aj lokálny zápas pre dvoch.", "Buy cities and manage in-game money on a spatial board featuring Slovak locations. Play online, against the computer or locally with another player."],
+    result: ["Prepínanie 2D a 3D pohľadu, výber figúrky a nastavenie počtu kôl, času na rozhodnutie či náročnosti umožňujú prispôsobiť zápas.", "Switch between 2D and 3D views, choose a token and configure the round limit, decision time and difficulty."],
+    decisions: ["React rozhranie dopĺňa WebGL herný plán a komunikácia cez Socket.IO.", "A React interface is paired with a WebGL board and Socket.IO communication."]
+  },
+  "family-tree": {
+    type: ["Genealogická aplikácia", "Genealogy application"],
+    solution: ["Posúvateľná a približovateľná mapa prepája osoby naprieč generáciami. Jednotlivé vetvy, vyhľadávanie a miniatúrna mapa pomáhajú pri orientácii vo väčšej rodine.", "A pannable, zoomable map connects people across generations. Branch filters, search and a minimap make larger family networks easier to navigate."],
+    result: ["Rozhranie umožňuje pridávať osoby, spravovať prepojenia a uchovávať zálohy. Neisté historické väzby sú vizuálne odlíšené od ostatných.", "The interface supports adding people, managing relationships and keeping backups. Uncertain historical connections are visually distinguished from other links."],
+    decisions: ["Webové rozhranie v JavaScripte, HTML a CSS používa SVG pre prepojenia a Canvas pre prehľad mapy.", "A JavaScript, HTML and CSS interface uses SVG for connections and Canvas for the map overview."],
+    note: ["Súkromný projekt bez verejného odkazu. Ukážka je oddialená a osobné údaje sú nahradené anonymnými označeniami.", "Private project without a public link. The preview is zoomed out and personal details have been replaced with anonymous labels."]
+  },
   "workspace-manager": {
     type: ["Desktopová aplikácia", "Desktop application"],
     problem: ["Pri práci s viacerými repozitármi sa Git, Docker a lokálne prostredie spravujú na rôznych miestach.", "Managing several repositories spreads Git, Docker and local workspace tasks across different tools."],
