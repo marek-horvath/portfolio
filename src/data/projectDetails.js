@@ -1,5 +1,27 @@
 // Each entry pairs Slovak and English descriptions of the same verified scope.
 const details = {
+  stillframe: {
+    type: ["AR fotografická aplikácia", "AR photo application"],
+    solution: ["Z krátkeho videa alebo viacerých fotiek vznikne fotografia s QR kódom. Po naskenovaní a namierení mobilu na fotografiu sa nad ňou prehrá pohyblivý obsah.", "A short video or a series of images becomes a photo with a QR code. Scan the code and point a phone at the photo to play the moving content over it."],
+    result: ["Nahrávanie súborov, fotenie a video z kamery, viacero formátov vrátane polaroidu a export fotky aj QR kódu. Fotku možno vytlačiť alebo použiť priamo na monitore.", "File uploads, camera photos and video, several layouts including a Polaroid format, and photo and QR-code downloads. The photo can be printed or used directly on a monitor."],
+    decisions: ["React rozhranie prepája prípravu médií s webovým AR cez MindAR. Prehliadanie výsledku využíva kameru mobilu v prehliadači.", "A React interface connects media preparation with browser-based AR using MindAR. Viewing the result uses a phone camera in the browser."],
+    note: ["Vytváranie fotografií je chránené prihlásením. Ukážka používa vstavanú animáciu, nie osobné fotografie.", "Photo creation requires sign-in. The showcase uses the built-in animation, not personal photos."]
+  },
+  "uni-crawl": {
+    type: ["Katalóg univerzitných predmetov", "University course catalogue"],
+    problem: ["Informácie o predmetoch a študijných plánoch sú roztrúsené na weboch jednotlivých vysokých škôl a ťažko sa porovnávajú.", "Course and study-plan information is scattered across university websites and is difficult to compare."],
+    solution: ["Spoločný katalóg umožňuje prechádzať školy a ich študijnú štruktúru, triediť prehľady a rozlíšiť priamo AI predmety od súvisiacich predmetov.", "A shared catalogue lets visitors explore universities and their study structures, sort overviews and distinguish directly AI-focused courses from related subjects."],
+    result: ["Rozbaľovacia hierarchia, počty predmetov a plánov, odkazy na pôvodné zdroje, mapa a samostatný prehľad pokrytia dát uľahčujú orientáciu.", "An expandable hierarchy, course and study-plan counts, original-source links, a map and a separate data-coverage view make the information easier to explore."],
+    decisions: ["React rozhranie zjednocuje navigáciu v katalógu a prehľady dát. Chýbajúce údaje sú odlíšené od nulových počtov.", "A React interface brings together catalogue navigation and data overviews. Missing data is distinguished from zero counts."],
+    note: ["Katalóg vychádza zo získaných verejných dát; pokrytie nie je pri všetkých školách rovnaké. Aktuálne informácie treba overiť na webe danej školy.", "The catalogue is based on collected public data; coverage varies between universities. Check the university's own website for current information."]
+  },
+  "happy-aquarium": {
+    type: ["Akváriová hra", "Aquarium game"],
+    solution: ["Starostlivosť o virtuálne akvárium spája kŕmenie a rast rybiek, čistenie, chov, dekorácie a nákupy za hernú menu.", "Care for a virtual aquarium by feeding and growing fish, cleaning the tank, breeding, decorating and spending in-game currency."],
+    result: ["Hra ponúka hosťovský režim s lokálnym ukladaním a online režim s návštevami priateľov a výmenou darčekov. Obchod, inventár a viacero akvárií rozširujú postup hrou.", "The game offers a guest mode with local saves and an online mode with friend visits and gift exchanges. A store, inventory and multiple tanks extend progression."],
+    decisions: ["Webové rozhranie v JavaScripte, HTML a CSS; hosťovský režim uchováva postup v lokálnom úložisku prehliadača.", "A JavaScript, HTML and CSS interface; guest mode keeps progress in the browser's local storage."],
+    note: ["Projekt vychádza z open-source besuper/HappyAquarium a obsahuje vlastné úpravy a rozšírenia. Pôvodná hra a jej grafika nie sú mojou samostatnou tvorbou.", "Based on the open-source besuper/HappyAquarium project, with custom changes and extensions. The original game and its artwork are not solely my work."]
+  },
   "city-tycoon": {
     type: ["Stolová hra v prehliadači", "Browser board game"],
     solution: ["Nákup miest a správa herných peňazí na priestorovom hernom pláne so slovenskými lokalitami. Hra ponúka online režim, súpera riadeného počítačom aj lokálny zápas pre dvoch.", "Buy cities and manage in-game money on a spatial board featuring Slovak locations. Play online, against the computer or locally with another player."],

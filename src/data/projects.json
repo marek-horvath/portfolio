@@ -1,5 +1,53 @@
 [
   {
+    "id": "stillframe",
+    "category": "systems",
+    "featured": false,
+    "name": { "sk": "Stillframe – AR fotografie", "en": "Stillframe — AR Photos" },
+    "description": {
+      "sk": "Aplikácia premieňa krátke videá alebo sériu záberov na fotografie, ktoré cez kameru mobilu ožijú. Výslednú fotku s QR kódom možno stiahnuť, vytlačiť alebo zobraziť na monitore.",
+      "en": "An application that turns short videos or image sequences into photos that come to life through a phone camera. Download or print the photo with its QR code, or display it on a monitor."
+    },
+    "technologies": ["React", "JavaScript", "MindAR", "Web AR"],
+    "url": "https://ar-photos.vercel.app/",
+    "repository": null,
+    "images": ["stillframe-photo.webp", "stillframe.webp"],
+    "archived": false,
+    "access": "protected"
+  },
+  {
+    "id": "uni-crawl",
+    "category": "tools",
+    "featured": false,
+    "name": { "sk": "Uni Crawl – katalóg vysokých škôl", "en": "Uni Crawl — University Catalogue" },
+    "description": {
+      "sk": "Prehľad slovenských vysokých škôl, študijných plánov a predmetov na jednom mieste. Rozbaľovací katalóg dopĺňa výber predmetov zameraných na AI, mapa škôl a prehľad pokrytia dát.",
+      "en": "A unified overview of Slovak universities, study plans and courses. An expandable catalogue is complemented by an AI-course view, a university map and a data-coverage overview."
+    },
+    "technologies": ["React", "JavaScript", "CSS"],
+    "url": "https://uni-crawl.vercel.app/",
+    "repository": null,
+    "images": ["uni-crawl.webp", "uni-crawl-ai.webp"],
+    "archived": false,
+    "access": "public"
+  },
+  {
+    "id": "happy-aquarium",
+    "category": "games",
+    "featured": false,
+    "name": { "sk": "Happy Aquarium", "en": "Happy Aquarium" },
+    "description": {
+      "sk": "Vlastná verzia akváriovej hry založená na open-source HappyAquarium. Starostlivosť o rybky, chov, dekorovanie a herný obchod dopĺňa lokálne uložený postup aj možnosť online hrania.",
+      "en": "A customized version of the open-source HappyAquarium game. Care for fish, breed them, decorate tanks and browse the store, with locally saved progress and an online play option."
+    },
+    "technologies": ["JavaScript", "HTML", "CSS", "LocalStorage"],
+    "url": "https://aquarium-silk.vercel.app/",
+    "repository": null,
+    "images": ["happy-aquarium.webp", "happy-aquarium-store.webp"],
+    "archived": false,
+    "access": "public"
+  },
+  {
     "id": "city-tycoon",
     "category": "games",
     "featured": false,

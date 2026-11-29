@@ -105,7 +105,7 @@ const copy = {
   }
 };
 const categoryIds = ["tools", "systems", "games", "websites"];
-const projectOrder = ["athena", "python-course", "workspace-manager", "monitoring", "bandito-signal", "programmers-day", "city-tycoon", "neurologia", "hraj-sk", "family-tree", "fei-rozvrh", "workweek", "guess-who", "seug", "football-predictions", "slovakdle", "cnk", "krajcirstvo", "revik", "algoritmization"];
+const projectOrder = ["athena", "python-course", "workspace-manager", "monitoring", "bandito-signal", "programmers-day", "stillframe", "uni-crawl", "city-tycoon", "happy-aquarium", "neurologia", "hraj-sk", "family-tree", "fei-rozvrh", "workweek", "guess-who", "seug", "football-predictions", "slovakdle", "cnk", "krajcirstvo", "revik", "algoritmization"];
 
 export default {
   name: "ProjectsTab",
