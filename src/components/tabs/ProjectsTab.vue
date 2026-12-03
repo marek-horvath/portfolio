@@ -4,24 +4,31 @@
     <p class="projects-intro">{{ copy.intro }}</p>
     <nav class="project-filters" :aria-label="copy.filterLabel">
       <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="selectedCategory === filter.id" @click="selectCategory(filter.id)">
-        {{ filter.label }} <span>{{ filter.count }}</span>
+        {{ filter.label }}
       </button>
     </nav>
-    <p class="project-count" role="status">{{ visibleCount }} / {{ projects.length }} {{ copy.count }}</p>
+    <p class="project-filter-status" role="status">{{ visibleCount }} {{ copy.count }}</p>
     <section v-for="group in visibleGroups" :key="group.id" class="project-group" :aria-label="selectedCategory === 'all' ? copy.all : undefined" :aria-labelledby="selectedCategory === 'all' ? undefined : `project-group-${group.id}`">
       <div v-if="selectedCategory !== 'all'" class="project-group-heading"><h3 :id="`project-group-${group.id}`">{{ group.label }}</h3><span>{{ group.projects.length }}</span></div>
       <div class="projects-grid">
-        <article v-for="project in group.projects" :key="project.id" class="project-card" :class="{ 'project-featured': project.featured }" :data-project="project.id">
-          <button type="button" class="project-preview" :aria-label="`${copy.detail}: ${name(project)}`" @click="openProject(project, $event)">
-            <img v-if="project.images.length" :src="imageUrl(project.images[0], true)" :alt="`${name(project)} — ${copy.preview}`" loading="lazy" width="760" height="475" />
-            <span v-else class="project-neutral" :class="`project-neutral-${project.category}`"><component :is="projectIcon(project)" :size="42" :stroke-width="1.4" aria-hidden="true" /><span>{{ detail(project).type }}</span></span>
-            <span class="preview-open"><Maximize2 :size="16" aria-hidden="true" /></span>
-            <span v-if="project.archived" class="project-archive">{{ copy.archive }}</span>
-          </button>
+        <article v-for="(project, index) in group.projects" :key="project.id" v-scroll-reveal class="project-card" :class="{ 'project-featured': project.featured, 'project-reversed': index % 2 === 1 }" :data-project="project.id">
+          <div class="project-media">
+            <ProjectLivePreview
+              :project="project"
+              :image="project.images.length ? imageUrl(project.images[0], true) : ''"
+              :language="locale"
+              :active="activeLiveProject === project.id"
+              @activate="activatePreview(project)"
+              @stop="activeLiveProject = ''"
+              @photos="openProject(project, $event)"
+              @external="trackProject(project)"
+            />
+          </div>
           <div class="project-card-content">
             <div class="project-card-top"><span>{{ detail(project).type }}</span><span v-if="project.featured" class="project-selected">{{ copy.selected }}</span></div>
             <h4><button type="button" @click="openProject(project, $event)">{{ name(project) }}</button></h4>
             <p>{{ project.description[locale] }}</p>
+            <p v-if="detail(project).result" class="project-outcome">{{ detail(project).result }}</p>
             <ul class="project-tags" :aria-label="copy.technologies"><li v-for="technology in project.technologies" :key="technology">{{ technology }}</li></ul>
             <div class="project-actions">
               <button type="button" @click="openProject(project, $event)">{{ copy.detail }} <ArrowUpRight :size="15" aria-hidden="true" /></button>
@@ -66,16 +73,19 @@
 </template>
 
 <script>
-import { Activity, ArrowUpRight, BookOpen, CalendarDays, ChevronLeft, ChevronRight, Code2, ExternalLink, Gamepad2, GitFork as Github, Globe, Layers, LockKeyhole, Maximize2, Minimize2, Monitor, X } from "@lucide/vue";
+import { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, GitFork as Github, LockKeyhole, Maximize2, Minimize2, X } from "@lucide/vue";
+import ProjectLivePreview from "../ProjectLivePreview.vue";
 import projects from "../../data/projects.json";
 import { getProjectDetails } from "../../data/projectDetails";
 import { trackClick } from "../../utils/analytics";
+import scrollReveal from "../../utils/scrollReveal";
 
 const images = require.context("../../assets/projects", false, /\.webp$/);
 const copy = {
   en: {
     title: "Personal Projects", intro: "Applications, developer tools, games and websites — from university systems to personal experiments.",
     all: "All", filterLabel: "Project categories", categories: ["Tools & Infrastructure", "Systems & Applications", "Games & Interactive", "Websites & Presentation"],
+    filterNames: ["Tools", "Systems", "Games", "Websites"],
     count: "projects", detail: "Details", selected: "Selected", preview: "application preview", archive: "Archive", archiveDetail: "Archival screenshot from the project; not a new test capture.",
     technologies: "Technologies", open: "Open project", website: "Website · sign-in", close: "Close project details", previous: "Previous image", next: "Next image", photo: "Image", enlarge: "Enlarge image", reduce: "Reduce image",
     problem: "The problem", solution: "The solution", result: "What it delivers", decisions: "Technical decisions",
@@ -91,6 +101,7 @@ const copy = {
   sk: {
     title: "Osobné projekty", intro: "Aplikácie, vývojárske nástroje, hry a weby — od univerzitných systémov po vlastné experimenty.",
     all: "Všetky", filterLabel: "Kategórie projektov", categories: ["Nástroje a infraštruktúra", "Komplexné systémy a aplikácie", "Hry a interaktívne projekty", "Prezentačné"],
+    filterNames: ["Nástroje", "Aplikácie", "Hry", "Weby"],
     count: "projektov", detail: "Detail", selected: "Výber", preview: "náhľad aplikácie", archive: "Archív", archiveDetail: "Archívny záber z projektu; nejde o nový test aplikácie.",
     technologies: "Technológie", open: "Otvoriť projekt", website: "Web · prihlásenie", close: "Zavrieť detail projektu", previous: "Predchádzajúci obrázok", next: "Nasledujúci obrázok", photo: "Obrázok", enlarge: "Zväčšiť obrázok", reduce: "Zmenšiť obrázok",
     problem: "Problém", solution: "Riešenie", result: "Čo prináša", decisions: "Technické rozhodnutia",
@@ -105,19 +116,20 @@ const copy = {
   }
 };
 const categoryIds = ["tools", "systems", "games", "websites"];
-const projectOrder = ["athena", "python-course", "workspace-manager", "monitoring", "bandito-signal", "programmers-day", "stillframe", "uni-crawl", "city-tycoon", "happy-aquarium", "neurologia", "hraj-sk", "family-tree", "fei-rozvrh", "workweek", "guess-who", "seug", "football-predictions", "slovakdle", "cnk", "krajcirstvo", "revik", "algoritmization"];
+const projectOrder = ["athena", "python-course", "city-tycoon", "bandito-signal", "happy-aquarium", "programmers-day", "stillframe", "fei-rozvrh", "seug", "uni-crawl", "neurologia", "guess-who", "slovakdle", "football-predictions", "cnk", "krajcirstvo", "revik", "algoritmization", "monitoring", "workweek", "workspace-manager", "hraj-sk", "family-tree"];
 
 export default {
   name: "ProjectsTab",
-  components: { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Github, LockKeyhole, Maximize2, Minimize2, X },
+  directives: { scrollReveal },
+  components: { ArrowUpRight, ChevronLeft, ChevronRight, ExternalLink, Github, LockKeyhole, Maximize2, Minimize2, ProjectLivePreview, X },
   props: { language: { type: String, default: "en" } },
-  data() { return { projects, selectedCategory: "all", activeProject: null, imageIndex: 0, zoomed: false, returnFocus: null, previousOverflow: "" }; },
+  data() { return { projects, selectedCategory: "all", activeLiveProject: "", activeProject: null, imageIndex: 0, zoomed: false, returnFocus: null, previousOverflow: "" }; },
   computed: {
     locale() { return this.language === "sk" ? "sk" : "en"; },
     copy() { return copy[this.locale]; },
     rankedProjects() { return [...projects].sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id)); },
     groups() { return categoryIds.map((id, i) => ({ id, label: this.copy.categories[i], projects: this.rankedProjects.filter(p => p.category === id) })); },
-    filters() { return [{ id: "all", label: this.copy.all, count: projects.length }, ...this.groups.map(g => ({ id: g.id, label: g.label, count: g.projects.length }))]; },
+    filters() { return [{ id: "all", label: this.copy.all }, ...this.groups.map((g, index) => ({ id: g.id, label: this.copy.filterNames[index] }))]; },
     visibleGroups() { return this.selectedCategory === "all" ? [{ id: "all", label: this.copy.title, projects: this.rankedProjects }] : this.groups.filter(g => g.id === this.selectedCategory); },
     visibleCount() { return this.visibleGroups.reduce((sum, group) => sum + group.projects.length, 0); },
     activeDetail() { return this.activeProject ? this.detail(this.activeProject) : {}; },
@@ -134,9 +146,14 @@ export default {
     name(project) { return project.name[this.locale]; },
     detail(project) { return getProjectDetails(project.id, this.locale); },
     imageUrl(file, thumbnail = false) { return images(`./${thumbnail ? file.replace(".webp", "-thumb.webp") : file}`); },
-    projectIcon(project) { return ({ "workspace-manager": Monitor, monitoring: Activity, "fei-rozvrh": CalendarDays, "python-course": BookOpen, "hraj-sk": Gamepad2, workweek: Layers, neurologia: CalendarDays, "football-predictions": Activity, algoritmization: Code2 })[project.id] || Globe; },
-    selectCategory(id) { this.selectedCategory = id; trackClick("project_filter", { label: id, language: this.locale }); },
+    activatePreview(project) {
+      if (project.access !== "public" || !project.url || new URL(project.url).protocol !== "https:") return;
+      this.activeLiveProject = project.id;
+      trackClick("project_preview_start", { label: project.name.en, targetUrl: project.url, language: this.locale });
+    },
+    selectCategory(id) { this.activeLiveProject = ""; this.selectedCategory = id; trackClick("project_filter", { label: id, language: this.locale }); },
     async openProject(project, event) {
+      this.activeLiveProject = "";
       this.returnFocus = event.currentTarget;
       this.activeProject = project;
       this.imageIndex = 0;
@@ -174,35 +191,33 @@ export default {
 
 <style scoped>
 .projects-intro { margin: 0 0 20px; color: #48627c; font-size: 14px; line-height: 1.6; text-align: center; }
-.project-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-.project-filters button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 11px; border: 1px solid #cbd8e7; border-radius: 6px; background: #fff; color: #284c70; font: inherit; font-size: 12px; cursor: pointer; text-align: left; }
-.project-filters button[aria-pressed="true"] { background: #163a66; border-color: #163a66; color: #fff; }
-.project-filters span { opacity: .75; font-size: 11px; }
-.project-count { margin: 12px 0 24px; font-size: 12px; color: #526a83; text-align: center; }
+.project-filters { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; margin: 0 auto 30px; border: 1px solid #bdcede; border-radius: 999px; background: #e8f0f7; box-shadow: inset 0 1px 2px #ffffffb3; }
+.project-filters button { display: inline-flex; align-items: center; justify-content: center; min-height: 39px; padding: 8px 19px; border: 0; border-radius: 999px; background: transparent; color: #345675; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
+.project-filters button:hover { background: #d7e5f1; color: #163a66; }
+.project-filters button[aria-pressed="true"] { background: #163a66; color: #fff; box-shadow: 0 3px 8px #163a6629; }
+.project-filter-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .project-group { margin-bottom: 32px; }
 .project-group-heading { display: flex; justify-content: center; align-items: baseline; gap: 12px; margin: 0 0 14px; padding-bottom: 9px; border-bottom: 1px solid #d6e1ec; text-align: center; }
 .project-group-heading h3 { margin: 0; color: #193f65; font-size: 17px; line-height: 1.4; }
 .project-group-heading > span { color: #526a83; font-size: 12px; }
-.projects-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.project-card { min-width: 0; overflow: hidden; border: 1px solid #d4e0ed; border-radius: 8px; background: #fff; display: flex; flex-direction: column; }
-.project-featured { border-color: #9bb8d6; }
-.project-preview { display: block; position: relative; width: 100%; aspect-ratio: 16/10; padding: 0; border: 0; border-bottom: 1px solid #e0e8f0; border-radius: 0; overflow: hidden; background: #edf2f7; cursor: pointer; }
-.project-preview > img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.project-neutral { display: flex; width: 100%; height: 100%; flex-direction: column; gap: 14px; align-items: center; justify-content: center; color: #375d86; background: #eaf1f8; font-size: 13px; }
-.project-neutral-games { background: #e9f1ed; color: #35694d; }
-.project-neutral-systems { background: #edf0f9; color: #4b5684; }
-.project-neutral-websites { background: #f3eff5; color: #73547e; }
-.preview-open { position: absolute; right: 9px; bottom: 9px; display: grid; place-items: center; padding: 7px; background: #fff; color: #163a66; border-radius: 4px; box-shadow: 0 1px 7px #163a661a; }
-.project-archive { position: absolute; left: 9px; top: 9px; padding: 4px 7px; background: #fffffff0; color: #425971; font-size: 10px; border-radius: 4px; }
-.project-card-content { display: flex; flex-direction: column; flex: 1; gap: 11px; padding: 17px; text-align: center; }
-.project-card-top { display: flex; justify-content: space-between; gap: 8px; align-items: center; color: #506981; font-size: 11px; }
+.projects-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.project-card { min-width: 0; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 30px; padding: 38px 0; border-bottom: 2px solid #aebfd1; }
+.project-card:first-child { padding-top: 6px; }
+.project-card:last-child { border-bottom: 0; }
+.project-media { min-width: 0; }
+.project-reversed { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+.project-reversed .project-media { grid-column: 2; grid-row: 1; }
+.project-reversed .project-card-content { grid-column: 1; grid-row: 1; }
+.project-card-content { display: flex; flex-direction: column; gap: 15px; min-width: 0; padding: 14px 0; text-align: left; }
+.project-card-top { display: flex; gap: 12px; align-items: center; color: #506981; font-size: 11px; flex-wrap: wrap; }
 .project-selected { color: #2c638e; font-weight: 700; }
-.project-card h4 { margin: 0; font-size: 18px; line-height: 1.35; }
-.project-card h4 button { padding: 0; border: 0; background: none; color: #163a66; font: inherit; font-weight: 700; text-align: center; cursor: pointer; }
-.project-card-content > p { margin: 0; color: #405c76; font-size: 13px; line-height: 1.6; }
+.project-card h4 { margin: 0; font-size: 23px; line-height: 1.35; overflow-wrap: anywhere; }
+.project-card h4 button { padding: 0; border: 0; background: none; color: #163a66; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.project-card-content > p { margin: 0; color: #405c76; font-size: 14px; line-height: 1.75; }
+.project-card-content > .project-outcome { color: #647689; font-size: 12px; line-height: 1.7; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: auto 0 0; list-style: none; }
 .project-tags li { max-width: 100%; padding: 4px 7px; border-radius: 4px; background: #eef3f8; color: #3d5c7a; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
-.project-card .project-tags, .project-card .project-actions { justify-content: center; }
+.project-card .project-tags, .project-card .project-actions { justify-content: flex-start; }
 .project-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 3px; }
 .project-actions button, .project-actions a { display: inline-flex; gap: 5px; align-items: center; padding: 4px 0; border: 0; background: none; font: inherit; font-size: 12px; font-weight: 700; color: #205c90; text-decoration: none; cursor: pointer; }
 .project-actions button:hover, .project-actions a:hover, .project-card h4 button:hover { color: #0b3458; text-decoration: underline; }
@@ -241,16 +256,19 @@ export default {
 .project-dialog-zoom { width: min(1500px, calc(100% - 24px)); }
 .project-dialog-zoom .project-gallery-stage > img { max-height: none; }
 .projects-tab button:focus-visible, .projects-tab a:focus-visible, .project-dialog button:focus-visible, .project-dialog a:focus-visible { outline: 3px solid #267dc5; outline-offset: 3px; }
-@media (max-width: 900px) { .projects-grid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 760px) {
+  .project-card, .project-reversed { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 30px 0; }
+  .project-reversed .project-media, .project-reversed .project-card-content { grid-column: auto; grid-row: auto; }
+  .project-card-content { padding: 0 2px 6px; gap: 12px; }
+  .project-card h4 { font-size: 21px; }
+}
 @media (max-width: 600px) {
   .projects-intro { font-size: 13px; }
-  .project-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  .project-filters button { justify-content: center; text-align: center; font-size: 11px; padding: 8px; line-height: 1.5; }
-  .project-filters button:first-child { grid-column: 1/-1; }
-  .project-filters span { flex-shrink: 0; }
+  .project-filters { gap: 3px; padding: 5px; border-radius: 24px; }
+  .project-filters button { min-height: 38px; padding: 8px 13px; font-size: 12px; line-height: 1.5; }
   .project-group-heading h3 { font-size: 16px; }
-  .project-card-content { padding: 15px; }
-  .project-card h4 { font-size: 17px; }
+  .project-card-content { padding: 0 2px 6px; }
+  .project-card h4 { font-size: 20px; }
   .project-dialog { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
   .project-dialog-header { padding: 16px; }
   .project-dialog-header h2 { font-size: 19px; }

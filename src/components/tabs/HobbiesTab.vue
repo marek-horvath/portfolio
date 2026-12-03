@@ -1,34 +1,44 @@
 <template>
   <div class="hobbies-tab">
     <h2>{{ copy.title }}</h2>
-    <div class="scrollable-content">
-      <p>{{ copy.intro }}</p>
-
-      <ul class="hack-list">
-        <li v-for="achievement in copy.achievements" :key="achievement.event">
-          <strong>{{ achievement.event }}:</strong> {{ achievement.result }}
-        </li>
-      </ul>
-
-      <p>
+    <p class="hobbies-intro">{{ copy.intro }}</p>
+    <div class="hobbies-grid">
+      <article v-for="achievement in copy.achievements" :key="achievement.event" class="activity-card achievement-card">
+        <Trophy :size="21" :stroke-width="1.6" aria-hidden="true" />
+        <div><h3>{{ achievement.event }}</h3><p>{{ achievement.result }}</p></div>
+      </article>
+    </div>
+    <div class="hobbies-more">
+      <article class="activity-card">
+        <h3>{{ copy.eventsTitle }}</h3>
+        <p>
         {{ copy.moreEvents }}
         <a
           href="https://devpost.com/marek79horvath?ref_content=user-portfolio&ref_feature=portfolio&ref_medium=global-nav"
           target="_blank"
+          rel="noopener noreferrer"
         >
           DevPost
         </a>.
-      </p>
-
-      <p>{{ copy.activeLife }}</p>
+        </p>
+      </article>
+      <article class="activity-card">
+        <h3>{{ copy.activeTitle }}</h3>
+        <p>{{ copy.activeLife }}</p>
+      </article>
     </div>
   </div>
 </template>
 
 <script>
+import { Trophy } from "@lucide/vue";
+import "../../styles/activityCards.css";
+
 const hobbiesCopy = {
   en: {
     title: "Hobbies & Interests",
+    eventsTitle: "More Hackathons",
+    activeTitle: "Sport & Running",
     intro: "I often participate in hackathons to explore new ideas and collaborate with fellow developers. Below are some of my achievements from Hack Kosice:",
     achievements: [
       {
@@ -49,6 +59,8 @@ const hobbiesCopy = {
   },
   sk: {
     title: "Záujmy",
+    eventsTitle: "Ďalšie hackathony",
+    activeTitle: "Šport a beh",
     intro: "Často sa zapájam do hackathonov, kde skúšam nové nápady a spolupracujem s ďalšími vývojármi. Niekoľko výsledkov z Hack Kosice:",
     achievements: [
       {
@@ -71,6 +83,7 @@ const hobbiesCopy = {
 
 export default {
   name: "HobbiesTab",
+  components: { Trophy },
   props: {
     language: {
       type: String,
@@ -84,3 +97,13 @@ export default {
   }
 };
 </script>
+
+<style scoped>
+.hobbies-intro { margin: 0 0 20px; font-size: 14px; line-height: 1.7; color: #48627c; }
+.hobbies-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.achievement-card { display: flex; align-items: flex-start; gap: 12px; }
+.achievement-card > svg { flex-shrink: 0; color: #3d7099; margin-top: 2px; }
+.hobbies-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 14px; }
+@media (max-width: 900px) { .hobbies-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .hobbies-more { grid-template-columns: 1fr; } }
+</style>

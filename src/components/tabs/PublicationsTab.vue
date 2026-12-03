@@ -25,18 +25,30 @@
       </a>
     </div>
 
-    <div class="pub-sections">
+    <nav class="publication-filters" :aria-label="copy.filterLabel">
+      <button
+        v-for="filter in publicationFilters"
+        :key="filter.id"
+        type="button"
+        :aria-pressed="selectedSection === filter.id"
+        aria-controls="publication-results"
+        @click="selectSection(filter.id)"
+      >{{ filter.label }}</button>
+    </nav>
+    <p class="publication-filter-status" role="status">{{ visiblePublicationCount }} {{ copy.resultsLabel }}</p>
+    <div id="publication-results" class="pub-sections">
       <section
-        v-for="section in localizedPublicationSections"
+        v-for="section in visiblePublicationSections"
         :key="section.title"
         class="pub-section"
       >
         <h3 class="pub-section-title">{{ section.title }}</h3>
-        <div class="scrollable-content">
+        <div class="publication-list">
           <article
             v-for="publication in section.items"
             :key="`${section.title}-${publication.title}`"
             class="pub-block pub-card"
+            v-scroll-reveal
           >
             <h3>
               <a
@@ -94,6 +106,7 @@
 
 <script>
 import { trackClick } from "../../utils/analytics";
+import scrollReveal from "../../utils/scrollReveal";
 
 const publicationSections = [
   {
@@ -416,6 +429,16 @@ const publicationsCopy = {
     locale: "en-US",
     dateLocale: "en-GB",
     scholarLanguage: "en",
+    allLabel: "All",
+    filterLabel: "Publication categories",
+    resultsLabel: "publications",
+    filterTitles: {
+      Journals: "Journals",
+      "Scopus-Indexed Conferences": "Indexed conferences",
+      Preprints: "Preprints",
+      "Non-Scopus Journals": "Other journals",
+      "Non-Scopus Conferences": "Other conferences"
+    },
     sectionTitles: {
       "Scopus-Indexed Conferences": "Scopus-Indexed Conferences",
       Journals: "Journals",
@@ -445,6 +468,16 @@ const publicationsCopy = {
     locale: "sk-SK",
     dateLocale: "sk-SK",
     scholarLanguage: "sk",
+    allLabel: "Všetky",
+    filterLabel: "Kategórie publikácií",
+    resultsLabel: "publikácií",
+    filterTitles: {
+      Journals: "Časopisy",
+      "Scopus-Indexed Conferences": "Indexované konferencie",
+      Preprints: "Preprinty",
+      "Non-Scopus Journals": "Ostatné časopisy",
+      "Non-Scopus Conferences": "Ostatné konferencie"
+    },
     sectionTitles: {
       "Scopus-Indexed Conferences": "Konferencie indexované v Scopuse",
       Journals: "Časopisy",
@@ -468,9 +501,11 @@ const publicationsCopy = {
 const productionScholarApiUrl =
   "https://portfolio-scholar-api.167.233.132.16.sslip.io/api/scholar-metrics";
 const minimumScholarCitations = 100;
+const publicationSectionOrder = ["Journals", "Scopus-Indexed Conferences", "Preprints", "Non-Scopus Journals", "Non-Scopus Conferences"];
 
 export default {
   name: "PublicationsTab",
+  directives: { scrollReveal },
   props: {
     language: {
       type: String,
@@ -480,6 +515,7 @@ export default {
   data() {
     return {
       publicationSections,
+      selectedSection: "all",
       researchProfiles: [
         {
           name: "Scopus",
@@ -511,11 +547,24 @@ export default {
       return publicationsCopy[this.language] || publicationsCopy.en;
     },
     localizedPublicationSections() {
-      return this.publicationSections.map((section) => ({
+      return [...this.publicationSections].sort((a, b) => publicationSectionOrder.indexOf(a.title) - publicationSectionOrder.indexOf(b.title)).map((section) => ({
         ...section,
+        id: section.title,
         title: this.copy.sectionTitles[section.title] || section.title,
         venueLabel: this.copy.venueLabels[section.venueLabel] || section.venueLabel
       }));
+    },
+    publicationFilters() {
+      return [
+        { id: "all", label: this.copy.allLabel },
+        ...this.localizedPublicationSections.map(section => ({ id: section.id, label: this.copy.filterTitles[section.id] }))
+      ];
+    },
+    visiblePublicationSections() {
+      return this.localizedPublicationSections.filter(section => this.selectedSection === "all" || section.id === this.selectedSection);
+    },
+    visiblePublicationCount() {
+      return this.visiblePublicationSections.reduce((count, section) => count + section.items.length, 0);
     },
     localizedScholarUrl() {
       return this.scholarUrl.replace("hl=sk", `hl=${this.copy.scholarLanguage}`);
@@ -543,6 +592,10 @@ export default {
     this.loadScholarMetrics();
   },
   methods: {
+    selectSection(id) {
+      this.selectedSection = id;
+      trackClick("publication_filter", { label: id, language: this.language });
+    },
     async loadScholarMetrics() {
       const metricSources = [
         this.scholarApiUrl,
@@ -639,8 +692,51 @@ export default {
 
 .pub-sections {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.publication-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  padding: 5px;
+  margin: 22px auto 30px;
+  border: 1px solid #bdcede;
+  border-radius: 999px;
+  background: #e8f0f7;
+}
+
+.publication-filters button {
+  min-height: 39px;
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #345675;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publication-filters button:hover { background: #d7e5f1; color: #163a66; }
+.publication-filters button[aria-pressed="true"] { background: #163a66; color: #fff; box-shadow: 0 3px 8px #163a6629; }
+.publication-filters button:focus-visible { outline: 3px solid #267dc5; outline-offset: 3px; }
+.publication-filter-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.publication-list {
+  display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
+  gap: 14px;
+}
+
+.publication-list > .pub-card {
+  min-width: 0;
+  margin: 0;
 }
 
 .pub-section-title {
@@ -679,12 +775,14 @@ export default {
 }
 
 @media (max-width: 900px) {
-  .pub-sections {
+  .publication-list {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 540px) {
+  .publication-filters { border-radius: 24px; gap: 3px; }
+  .publication-filters button { padding: 8px 11px; font-size: 11px; }
   .publications-header {
     align-items: center;
   }

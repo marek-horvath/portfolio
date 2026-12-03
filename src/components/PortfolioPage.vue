@@ -297,11 +297,11 @@ const pageCopy = {
     emailLabel: "Email",
     emailLinkLabel: "Send email",
     highlights: [
-      "Static Analysis",
-      "Code Similarity",
+      "Software Engineering",
+      "AI in Education",
       "Programmer Identification",
-      "Teaching",
-      "Vue"
+      "Web Applications",
+      "Automation"
     ],
     tabs: {
       publications: "Publications",
@@ -338,11 +338,11 @@ const pageCopy = {
     emailLabel: "Email",
     emailLinkLabel: "Poslať email",
     highlights: [
-      "Statická analýza",
-      "Podobnosť kódu",
+      "Softvérové inžinierstvo",
+      "AI vo vzdelávaní",
       "Identifikácia programátorov",
-      "Výučba",
-      "Vue"
+      "Webové aplikácie",
+      "Automatizácia"
     ],
     tabs: {
       publications: "Publikácie",
@@ -357,6 +357,7 @@ const pageCopy = {
 };
 
 const tabOrder = ["publications", "work", "projects", "education", "hobbies", "teaching", "other"];
+const browserTitleRoles = ["Portfolio", "Programmer", "Researcher", "Web Developer", "Software Engineer", "Teacher"];
 
 function getInitialLanguage() {
   const storedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
@@ -392,6 +393,7 @@ export default {
       scholarUrl: "https://scholar.google.com/citations?user=9q0s2u4AAAAJ&hl=en&oi=ao",
       copyState: "",
       copyTimeout: null,
+      browserTitleTimer: null,
       isMobileViewport: window.innerWidth <= 768,
       profileImage,
       activeTab: "publications",
@@ -435,6 +437,12 @@ export default {
   },
   mounted() {
     document.documentElement.lang = this.language;
+    let titleIndex = 0;
+    document.title = `Marek Horváth | ${browserTitleRoles[titleIndex]}`;
+    this.browserTitleTimer = window.setInterval(() => {
+      titleIndex = (titleIndex + 1) % browserTitleRoles.length;
+      document.title = `Marek Horváth | ${browserTitleRoles[titleIndex]}`;
+    }, 3500);
     window.addEventListener("resize", this.updateViewport);
 
     /* global particlesJS */
@@ -445,6 +453,8 @@ export default {
   beforeUnmount() {
     window.removeEventListener("resize", this.updateViewport);
     clearTimeout(this.copyTimeout);
+    window.clearInterval(this.browserTitleTimer);
+    document.title = "Marek Horváth | Portfolio";
   },
   methods: {
     getSwarmRoot() { return this.$refs.portfolioRoot; },

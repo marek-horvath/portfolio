@@ -57,7 +57,7 @@ const details = {
     solution: ["Crawler ukladá verejné rozvrhy do SQLite; rozhranie pridáva filtre, porovnávanie a spoločné voľné časy.", "A crawler stores public timetables in SQLite; the interface adds filters, comparisons and shared free slots."],
     result: ["Obľúbené položky a jednostranový PDF export pomáhajú pri každodennom plánovaní.", "Favourites and a single-page PDF export support everyday planning."],
     decisions: ["Python, Flask a Waitress obsluhujú API, SQLite uchováva dáta a ReportLab vytvára PDF.", "Python, Flask and Waitress serve the API, SQLite stores data and ReportLab generates PDFs."],
-    note: ["Verejný odkaz na aktuálny frontend zatiaľ nie je dostupný.", "A public URL for the current frontend is not available yet."]
+    note: ["Verejná verzia je dostupná bez prihlásenia.", "The public version is available without signing in."]
   },
   athena: {
     type: ["Univerzitná platforma", "University platform"],
@@ -65,7 +65,7 @@ const details = {
     solution: ["Platforma integruje GitLab, izolované testovanie v Docker kontajneroch a dashboard na prehliadanie výsledkov, podobnosti a zdrojových kódov.", "The platform integrates GitLab, isolated testing in Docker containers and a dashboard for reviewing results, similarity and source code."],
     result: ["Výsledky sa ukladajú na ďalšiu kontrolu; editor a terminál poskytujú kontext priamo v dashboarde.", "Results are stored for later review, with an editor and terminal providing context directly in the dashboard."],
     decisions: ["React/TypeScript rozhranie komunikuje s Python/FastAPI backendom. Produkčný backend podporuje PostgreSQL a lokálny režim SQLite.", "The React/TypeScript interface communicates with a Python/FastAPI backend. Storage supports PostgreSQL in production and SQLite locally."],
-    note: ["Tímový univerzitný projekt. Opis sa týka systému ako celku; nepripisuje autorstvo všetkých modulov jednej osobe. Záber je archívny.", "Team university project. This describes the overall system without attributing every module to one person. The screenshot is archival."]
+    note: ["Tímový univerzitný projekt. Opis sa týka systému ako celku; nepripisuje autorstvo všetkých modulov jednej osobe. Aplikácia vyžaduje prihlásenie a ukážka neobsahuje identifikovateľné študentské údaje.", "Team university project. This describes the overall system without attributing every module to one person. The application requires sign-in; the showcase contains no identifiable student data."]
   },
   "python-course": {
     type: ["Výučbový portál", "Teaching portal"],
@@ -90,7 +90,7 @@ const details = {
     type: ["Tipovacia aplikácia", "Prediction app"],
     solution: ["Tipy na futbalové výsledky, vyhodnocovanie a rebríčky na porovnávanie s kamarátmi.", "Football predictions, result evaluation and leaderboards for comparing picks with friends."],
     decisions: ["Bun a Hono renderujú serverové JSX; dáta sú v SQLite s voliteľným Appwrite adaptérom. Frontend nepoužíva React.", "Bun and Hono render server-side JSX; data uses SQLite with an optional Appwrite adapter. The frontend does not use React."],
-    note: ["Verejný odkaz zatiaľ nie je sprístupnený.", "A public URL is not available yet."]
+    note: ["Verejný rebríček je dostupný bez prihlásenia.", "The public leaderboard is available without signing in."]
   },
   "hraj-sk": {
     type: ["Herná platforma", "Game platform"],

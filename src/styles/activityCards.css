@@ -1,0 +1,17 @@
+.activity-card {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 18px 20px;
+  border: 1px solid rgba(13, 27, 42, .08);
+  border-radius: 8px;
+  background: #f7fbff;
+  color: #3d5874;
+  transition: box-shadow .2s ease, border-color .2s ease;
+}
+.activity-card:hover { border-color: #b7cde1; box-shadow: 0 8px 20px #163a660a; }
+.activity-card h3 { margin: 0 0 9px; color: #12355f; font-size: 16px; line-height: 1.4; }
+.activity-card p { margin: 0; font-size: 14px; line-height: 1.7; }
+.activity-card a { color: #205c90; text-underline-offset: 3px; }
+.activity-card a:focus-visible, .activity-card summary:focus-visible { outline: 3px solid #267dc5; outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 600px) { .activity-card { padding: 15px 16px; } }
+@media (prefers-reduced-motion: reduce) { .activity-card { transition: none; } }

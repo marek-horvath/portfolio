@@ -156,13 +156,13 @@
       "ReportLab",
       "HTML"
     ],
-    "url": null,
+    "url": "https://rozvrh-public.vercel.app/",
     "repository": null,
     "images": [
       "rozvrh-desktop.webp"
     ],
     "archived": false,
-    "access": "local"
+    "access": "public"
   },
   {
     "id": "athena",
@@ -187,9 +187,10 @@
     "url": "https://athena.kpi.fei.tuke.sk/",
     "repository": null,
     "images": [
-      "athena-archiv.webp"
+      "athena-archiv.webp",
+      "athena-overview.webp"
     ],
-    "archived": true,
+    "archived": false,
     "access": "protected"
   },
   {
@@ -296,13 +297,14 @@
       "SQLite",
       "Appwrite adaptér (voliteľný)"
     ],
-    "url": null,
+    "url": "http://167.233.132.16/football/leaderboard",
     "repository": null,
     "images": [
-      "world-cup.webp"
+      "world-cup.webp",
+      "world-cup-matches.webp"
     ],
     "archived": false,
-    "access": "local"
+    "access": "public"
   },
   {
     "id": "hraj-sk",
