@@ -38,7 +38,14 @@
             :key="`${section.title}-${publication.title}`"
             class="pub-block pub-card"
           >
-            <h3>{{ publication.title }}</h3>
+            <h3>
+              <a
+                :href="publication.url || publication.doi"
+                target="_blank"
+                rel="noopener noreferrer"
+                @click="trackPublicationClick(publication)"
+              >{{ publication.title }}</a>
+            </h3>
             <p>
               <strong>{{ publication.authors.length === 1 ? copy.authorLabel : copy.authorsLabel }}:</strong>
               {{ publication.authors.join(", ") }}
@@ -53,9 +60,10 @@
               <template v-if="publication.doi">
                 <br />
                 <strong>DOI:</strong>
-                <a :href="publication.doi" target="_blank" rel="noopener">
+                <a v-if="!publication.doiPending" :href="publication.doi" target="_blank" rel="noopener">
                   {{ publication.doi }}
                 </a>
+                <span v-else>{{ publication.doi.replace("https://doi.org/", "") }}</span>
               </template>
               <template v-if="publication.url && publication.url !== publication.doi">
                 <br />
@@ -95,28 +103,36 @@ const publicationSections = [
       {
         title: "Green Computing through Evaluation of Source Code Energy Consumption Using Static and Dynamic Methods",
         authors: ["Marek Horváth", "Matej Džamba", "Emília Pietriková"],
-        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems)"
+        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems), 407–412",
+        year: 2026,
+        doi: "https://doi.org/10.1109/INES69513.2026.11661092"
       },
       {
         title: "Commit Classification for Developer Style Profiling Using Transformer Models and Quantitative Change Metrics",
         authors: ["Daniel Oľšavský", "Marek Horváth", "Emília Pietriková"],
-        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems)"
+        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems), 491–496",
+        year: 2026,
+        doi: "https://doi.org/10.1109/INES69513.2026.11661047"
       },
       {
         title: "AST-Based Source Code Similarity Visualization Using Clustering and Anomaly Detection",
         authors: ["Peter Svoboda", "Marek Horváth", "Emília Pietriková"],
-        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems)"
+        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems), 497–502",
+        year: 2026,
+        doi: "https://doi.org/10.1109/INES69513.2026.11661145"
       },
       {
         title: "Identifying Student Programming Styles Using Static Code and Behavioral Repository Data",
-        authors: ["Kristína Mašlanková", "Marek Horváth", "Emília Pietriková"],
-        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems)"
+        authors: ["Kristína Klára Mašlanková", "Marek Horváth", "Emília Pietriková"],
+        venue: "INES 2026 (30th Jubilee International Conference on Intelligent Engineering Systems), 503–508",
+        year: 2026,
+        doi: "https://doi.org/10.1109/INES69513.2026.11661016"
       },
       {
         title: "An Experimental Comparison of Three Code Similarity Tools on Over 1,000 Student Projects",
         authors: ["Marek Horváth", "Emília Pietriková"],
         venue: "SAMI 2024 (IEEE 22nd World Symposium on Applied Machine Intelligence and Informatics)",
-        doi: "http://dx.doi.org/10.1109/sami60510.2024.10432863",
+        doi: "https://doi.org/10.1109/SAMI60510.2024.10432863",
         isbn: "979-8-3503-1720-6"
       },
       {
@@ -156,12 +172,18 @@ const publicationSections = [
       {
         title: "Bridging Game Development and Virtual Reality Education through Blender-Based Tutorials",
         authors: ["Lenka Bubeňková", "Ľubomír Urbančík", "Emília Pietriková", "Marek Horváth"],
-        venue: "ICPEC 2026 (7th International Computer Programming Education Conference)"
+        venue: "ICPEC 2026 (7th International Computer Programming Education Conference)",
+        year: 2026,
+        doi: "https://doi.org/10.4230/OASIcs.ICPEC.2026.10",
+        isbn: "978-3-95977-443-7"
       },
       {
         title: "From Repositories to Practice: LLM-Based Personalization in Programming Education",
         authors: ["Marek Horváth", "Michaela Ďurkovičová", "Lenka Bubeňková", "Emília Pietriková"],
-        venue: "ICPEC 2026 (7th International Computer Programming Education Conference)"
+        venue: "ICPEC 2026 (7th International Computer Programming Education Conference)",
+        year: 2026,
+        doi: "https://doi.org/10.4230/OASIcs.ICPEC.2026.9",
+        isbn: "978-3-95977-443-7"
       },
       {
         title: "Adaptation of Automated Assessment System for Large Programming Courses",
@@ -185,15 +207,15 @@ const publicationSections = [
       },
       {
         title: "Environment for Simulation, Generation and Aggregation of Large Heterogeneous Video Conference Data Streams with Optimized Data Collection, Network Analysis and Visualization",
-        authors: ["F. Jakab", "R. Vápeník", "D. Cymbalák", "M. Korének", "M. Čabin", "M. Horváth", "P. Jagač", "J. Kováčová", "P. Hrčka"],
+        authors: ["R. Vápeník", "D. Cymbalák", "M. Korének", "M. Čabin", "M. Horváth", "P. Jagač", "J. Kováčová", "P. Hrčka", "F. Jakab"],
         venue: "ICETA 2021 (International Conference on Emerging eLearning Technologies and Applications)",
-        doi: "http://dx.doi.org/10.1109/ICETA54173.2021.9726608"
+        doi: "https://doi.org/10.1109/ICETA54173.2021.9726608"
       },
       {
         title: "Puzzle-Driven Learning: Developing and Assessing IT Challenges for Varied Experience Levels",
         authors: ["Marek Horváth", "Emília Pietriková"],
         venue: "ICETA 2023 (International Conference on Emerging eLearning Technologies and Applications)",
-        doi: "http://dx.doi.org/10.1109/iceta61311.2023.10344036",
+        doi: "https://doi.org/10.1109/ICETA61311.2023.10344036",
         isbn: "979-8-3503-7069-0"
       },
       {
@@ -211,7 +233,7 @@ const publicationSections = [
       },
       {
         title: "Detecting AI-Generated Source Code in Student Assignments Using Steganographic Watermarks",
-        authors: ["Lenka Bubeňková", "Marek Horváth", "Emília Pietriková", "Matej Čorba"],
+        authors: ["Marek Horváth", "Lenka Bubeňková", "Emília Pietriková", "Matej Čorba"],
         venue: "ICETA 2025 (International Conference on Emerging eLearning Technologies and Applications)",
         doi: "https://doi.org/10.1109/ICETA67772.2025.11280274"
       }
@@ -224,33 +246,51 @@ const publicationSections = [
       {
         title: "Personalized Learning Analytics Through Static Code Analysis in Computer Science Education",
         authors: ["Marek Horváth", "Emília Pietriková", "Filip Gurbáľ"],
-        venue: "Acta Informatica Pragensia",
-        doi: "http://dx.doi.org/10.18267/j.aip.283"
+        venue: "Acta Informatica Pragensia, 15(1), 54–71",
+        year: 2026,
+        doi: "https://doi.org/10.18267/j.aip.283"
       },
       {
         title: "Benchmarking AI Models for Grading CS Assignments Across Multiple Domains",
         authors: ["Marek Horváth", "Lukáš Tomaščík", "Nikola Geciová", "Norbert Ádám", "Emília Pietriková"],
         venue: "Acta Polytechnica Hungarica, 23(5), 207–226",
         year: 2026,
+        doi: "https://doi.org/10.12700/APH.23.5.2026.5.11",
         url: "https://acta.uni-obuda.hu/Horvath_Tomascik_Geciova_Adam_Pietrikova_169.pdf",
         urlLabel: "Full text (PDF)"
       },
       {
         title: "Profiling Programmer Proficiency Using Static Analysis",
         authors: ["Emília Pietriková", "Marek Horváth", "Anton Baláž"],
-        venue: "PeerJ Computer Science"
+        venue: "PeerJ Computer Science, 12, e3981",
+        year: 2026,
+        doi: "https://doi.org/10.7717/peerj-cs.3981"
       },
       {
         title: "Code Clones: A Novel Approach to Detecting Plagiarism in Binary Decomposition of C Programs",
         authors: ["Marek Horváth", "Filip Gurbáľ"],
-        venue: "Acta Electrotechnica et Informatica",
-        doi: "http://dx.doi.org/10.2478/aei-2024-0006",
+        venue: "Acta Electrotechnica et Informatica, 24(2), 13–18",
+        year: 2024,
+        doi: "https://doi.org/10.2478/aei-2024-0006",
         issn: "1335-8243"
       },
       {
-        title: "Limitations and Failures of Large Language Model Based Code Grading System",
+        title: "Limitations and Failures of Large Language Model Based Code Grading Systems",
         authors: ["Lukáš Tomaščík", "Nikola Tomaščíková", "Marek Horváth", "Norbert Ádám"],
-        venue: "Acta Electrotechnica et Informatica"
+        venue: "Acta Electrotechnica et Informatica, 26(3), 67–75",
+        year: 2026,
+        doi: "https://doi.org/10.2478/aei-2026-0019",
+        doiPending: true,
+        url: "https://reference-global.com/article/10.2478/aei-2026-0019"
+      },
+      {
+        title: "Large Language Models for Automated Assessment and Feedback in Computer Science and Engineering Education",
+        authors: ["Nikola Tomaščíková", "Marek Horváth", "Lukáš Tomaščík", "Lenka Bubeňková"],
+        venue: "Acta Electrotechnica et Informatica, 26(3), 76–84",
+        year: 2026,
+        doi: "https://doi.org/10.2478/aei-2026-0020",
+        doiPending: true,
+        url: "https://reference-global.com/article/10.2478/aei-2026-0020"
       },
       {
         title: "Introducing TAIPO, an AI-Based Product Owner Assistant for Vibe Coding",
@@ -315,31 +355,19 @@ const publicationSections = [
         title: "Mental Health Support Application Designed for Local Data Processing and User Autonomy",
         authors: ["Simona Michaliková", "Marek Horváth"],
         venue: "Electrical Engineering and Informatics",
-        url: "https://eei.fei.tuke.sk/wp-content/uploads/2025/07/EEI_16.pdf"
+        url: "https://eei.fei.tuke.sk/wp-content/uploads/2025/07/EEI_16.pdf#page=312"
       },
       {
         title: "Capturing Typing Patterns in Web Applications for Author Identification Research",
         authors: ["Eduard Michalek", "Marek Horváth"],
         venue: "Electrical Engineering and Informatics",
-        url: "https://eei.fei.tuke.sk/wp-content/uploads/2025/07/EEI_16.pdf"
+        url: "https://eei.fei.tuke.sk/wp-content/uploads/2025/07/EEI_16.pdf#page=352"
       },
       {
         title: "Digital System for Psychodiagnostics",
         authors: ["Lukáš Proner", "Marek Horváth"],
         venue: "Electrical Engineering and Informatics",
-        url: "https://eei.fei.tuke.sk/wp-content/uploads/2025/07/EEI_16.pdf"
-      }
-    ]
-  },
-  {
-    title: "Under Review",
-    venueLabel: "Journal",
-    items: [
-      {
-        title: "Large Language Models for Automated Assessment and Feedback in Computer Science and Engineering Education",
-        authors: ["Nikola Tomaščíková", "Marek Horváth", "Lukáš Tomaščík", "Lenka Bubeňková"],
-        venue: "Acta Electrotechnica et Informatica",
-        status: "In review"
+        url: "https://eei.fei.tuke.sk/wp-content/uploads/2025/07/EEI_16.pdf#page=424"
       }
     ]
   },
@@ -351,26 +379,26 @@ const publicationSections = [
         title: "Stylistic Patterns in Source Code as Behavioral Biometric Markers for Programmer Identification",
         authors: ["Marek Horváth"],
         venue: "SCYR 2024 (Scientific Conference of Young Researchers)",
-        url: "https://scyr.fei.tuke.sk/index.php/proceedings/",
+        url: "https://scyr.fei.tuke.sk/wp-content/scyr-files/proceedings/SCYR_2024_Proceedings.pdf#page=138",
         isbn: "978-80-553-3474-5"
       },
       {
         title: "Programmer Identification Based on Source Code Stylometric Analysis and Behavioral Biometrics",
         authors: ["Marek Horváth"],
         venue: "SCYR 2025 (Scientific Conference of Young Researchers)",
-        url: "https://scyr.fei.tuke.sk/index.php/proceedings/"
+        url: "https://scyr.fei.tuke.sk/wp-content/scyr-files/proceedings/SCYR_2025_Proceedings.pdf#page=24"
       },
       {
         title: "Decomposing the Programmer Attribution Problem in Educational Source Code",
         authors: ["Marek Horváth"],
         venue: "SCYR 2026 (Scientific Conference of Young Researchers)",
-        url: "https://scyr.fei.tuke.sk/index.php/proceedings/"
+        url: "https://scyr.fei.tuke.sk/wp-content/scyr-files/proceedings/SCYR_2026_Proceedings.pdf#page=173"
       },
       {
         title: "Towards Reliable Programmer Attribution in Educational Source Code",
         authors: ["Marek Horváth"],
         venue: "30th International Student Scientific Conference Poster 2026",
-        url: "https://poster2026.sciencesconf.org/data/pages/Proceedings_Poster2026.pdf"
+        url: "https://poster2026.sciencesconf.org/data/pages/Proceedings_Poster2026.pdf#page=151"
       }
     ]
   }
@@ -392,7 +420,6 @@ const publicationsCopy = {
       "Scopus-Indexed Conferences": "Scopus-Indexed Conferences",
       Journals: "Journals",
       Preprints: "Preprints",
-      "Under Review": "Under Review",
       "Non-Scopus Conferences": "Non-Scopus Conferences",
       "Non-Scopus Journals": "Non-Scopus Journals"
     },
@@ -422,7 +449,6 @@ const publicationsCopy = {
       "Scopus-Indexed Conferences": "Konferencie indexované v Scopuse",
       Journals: "Časopisy",
       Preprints: "Preprinty",
-      "Under Review": "V recenznom konaní",
       "Non-Scopus Conferences": "Konferencie mimo Scopusu",
       "Non-Scopus Journals": "Časopisy mimo Scopusu"
     },
@@ -441,7 +467,7 @@ const publicationsCopy = {
 
 const productionScholarApiUrl =
   "https://portfolio-scholar-api.167.233.132.16.sslip.io/api/scholar-metrics";
-const minimumScholarCitations = 93;
+const minimumScholarCitations = 100;
 
 export default {
   name: "PublicationsTab",
@@ -556,6 +582,13 @@ export default {
         targetUrl: this.localizedScholarUrl,
         language: this.language
       });
+    },
+    trackPublicationClick(publication) {
+      trackClick("publication_open", {
+        label: publication.title,
+        targetUrl: publication.url || publication.doi,
+        language: this.language
+      });
     }
   }
 };
@@ -626,6 +659,23 @@ export default {
 
 .pub-card a {
   word-break: break-word;
+}
+
+.pub-card h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pub-card h3 a:hover {
+  color: #1764a5;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.pub-card a:focus-visible {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 @media (max-width: 900px) {
