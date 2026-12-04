@@ -1,6 +1,5 @@
 <template>
   <div class="education-tab">
-    <h2>{{ copy.title }}</h2>
     <div class="scrollable-content">
       <div
         v-for="item in copy.items"

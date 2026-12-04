@@ -173,6 +173,7 @@
           :key="activeTab"
           class="tab-content"
           role="tabpanel"
+          :aria-label="copy.tabs[activeTab]"
           tabindex="-1"
         >
 
@@ -292,7 +293,7 @@ const pageCopy = {
     menuLabel: "Open section menu",
     blogLabel: "Blog",
     lastUpdatedLabel: "Last updated:",
-    lastUpdated: "December 3, 2026",
+    lastUpdated: "December 4, 2026",
     footerLinksLabel: "Footer links",
     emailLabel: "Email",
     emailLinkLabel: "Send email",
@@ -333,7 +334,7 @@ const pageCopy = {
     menuLabel: "Otvoriť menu sekcií",
     blogLabel: "Blog",
     lastUpdatedLabel: "Posledná aktualizácia:",
-    lastUpdated: "3. decembra 2026",
+    lastUpdated: "4. decembra 2026",
     footerLinksLabel: "Odkazy v pätičke",
     emailLabel: "Email",
     emailLinkLabel: "Poslať email",

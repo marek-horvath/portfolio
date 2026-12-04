@@ -1,7 +1,5 @@
 <template>
   <div class="hobbies-tab">
-    <h2>{{ copy.title }}</h2>
-    <p class="hobbies-intro">{{ copy.intro }}</p>
     <div class="hobbies-grid">
       <article v-for="achievement in copy.achievements" :key="achievement.event" class="activity-card achievement-card">
         <Trophy :size="21" :stroke-width="1.6" aria-hidden="true" />
@@ -39,7 +37,6 @@ const hobbiesCopy = {
     title: "Hobbies & Interests",
     eventsTitle: "More Hackathons",
     activeTitle: "Sport & Running",
-    intro: "I often participate in hackathons to explore new ideas and collaborate with fellow developers. Below are some of my achievements from Hack Kosice:",
     achievements: [
       {
         event: "Hack Kosice 2024",
@@ -61,7 +58,6 @@ const hobbiesCopy = {
     title: "Záujmy",
     eventsTitle: "Ďalšie hackathony",
     activeTitle: "Šport a beh",
-    intro: "Často sa zapájam do hackathonov, kde skúšam nové nápady a spolupracujem s ďalšími vývojármi. Niekoľko výsledkov z Hack Kosice:",
     achievements: [
       {
         event: "Hack Kosice 2024",
@@ -99,7 +95,6 @@ export default {
 </script>
 
 <style scoped>
-.hobbies-intro { margin: 0 0 20px; font-size: 14px; line-height: 1.7; color: #48627c; }
 .hobbies-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .achievement-card { display: flex; align-items: flex-start; gap: 12px; }
 .achievement-card > svg { flex-shrink: 0; color: #3d7099; margin-top: 2px; }

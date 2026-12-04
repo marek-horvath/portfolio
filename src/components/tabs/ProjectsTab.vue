@@ -1,10 +1,8 @@
 <template>
   <div class="projects-tab">
-    <h2>{{ copy.title }}</h2>
-    <p class="projects-intro">{{ copy.intro }}</p>
     <nav class="project-filters" :aria-label="copy.filterLabel">
       <button v-for="filter in filters" :key="filter.id" type="button" :aria-pressed="selectedCategory === filter.id" @click="selectCategory(filter.id)">
-        {{ filter.label }}
+        {{ filter.label }} <span class="filter-count">{{ filter.count }}</span>
       </button>
     </nav>
     <p class="project-filter-status" role="status">{{ visibleCount }} {{ copy.count }}</p>
@@ -25,10 +23,8 @@
             />
           </div>
           <div class="project-card-content">
-            <div class="project-card-top"><span>{{ detail(project).type }}</span><span v-if="project.featured" class="project-selected">{{ copy.selected }}</span></div>
             <h4><button type="button" @click="openProject(project, $event)">{{ name(project) }}</button></h4>
             <p>{{ project.description[locale] }}</p>
-            <p v-if="detail(project).result" class="project-outcome">{{ detail(project).result }}</p>
             <ul class="project-tags" :aria-label="copy.technologies"><li v-for="technology in project.technologies" :key="technology">{{ technology }}</li></ul>
             <div class="project-actions">
               <button type="button" @click="openProject(project, $event)">{{ copy.detail }} <ArrowUpRight :size="15" aria-hidden="true" /></button>
@@ -43,7 +39,7 @@
     <Teleport to="body">
       <dialog ref="projectDialog" class="project-dialog" :class="{ 'project-dialog-zoom': zoomed }" aria-labelledby="project-dialog-title" @click="onBackdrop" @cancel.prevent="closeProject" @close="restoreFocus" @keydown="onDialogKeydown">
         <template v-if="activeProject">
-          <header class="project-dialog-header"><div><span>{{ activeDetail.type }}</span><h2 id="project-dialog-title">{{ name(activeProject) }}</h2></div><button type="button" class="project-icon-button" :aria-label="copy.close" :title="copy.close" autofocus @click="closeProject"><X :size="22" aria-hidden="true" /></button></header>
+          <header class="project-dialog-header"><h2 id="project-dialog-title">{{ name(activeProject) }}</h2><button type="button" class="project-icon-button" :aria-label="copy.close" :title="copy.close" autofocus @click="closeProject"><X :size="22" aria-hidden="true" /></button></header>
           <div v-if="activeProject.images.length" class="project-gallery">
             <div class="project-gallery-stage" :class="{ 'project-gallery-portrait': isPortrait }">
               <img :src="imageUrl(activeProject.images[imageIndex])" :alt="`${name(activeProject)} — ${copy.preview} ${imageIndex + 1}`" />
@@ -83,7 +79,7 @@ import scrollReveal from "../../utils/scrollReveal";
 const images = require.context("../../assets/projects", false, /\.webp$/);
 const copy = {
   en: {
-    title: "Personal Projects", intro: "Applications, developer tools, games and websites — from university systems to personal experiments.",
+    title: "Personal Projects",
     all: "All", filterLabel: "Project categories", categories: ["Tools & Infrastructure", "Systems & Applications", "Games & Interactive", "Websites & Presentation"],
     filterNames: ["Tools", "Systems", "Games", "Websites"],
     count: "projects", detail: "Details", selected: "Selected", preview: "application preview", archive: "Archive", archiveDetail: "Archival screenshot from the project; not a new test capture.",
@@ -99,7 +95,7 @@ const copy = {
     ]
   },
   sk: {
-    title: "Osobné projekty", intro: "Aplikácie, vývojárske nástroje, hry a weby — od univerzitných systémov po vlastné experimenty.",
+    title: "Osobné projekty",
     all: "Všetky", filterLabel: "Kategórie projektov", categories: ["Nástroje a infraštruktúra", "Komplexné systémy a aplikácie", "Hry a interaktívne projekty", "Prezentačné"],
     filterNames: ["Nástroje", "Aplikácie", "Hry", "Weby"],
     count: "projektov", detail: "Detail", selected: "Výber", preview: "náhľad aplikácie", archive: "Archív", archiveDetail: "Archívny záber z projektu; nejde o nový test aplikácie.",
@@ -129,7 +125,7 @@ export default {
     copy() { return copy[this.locale]; },
     rankedProjects() { return [...projects].sort((a, b) => projectOrder.indexOf(a.id) - projectOrder.indexOf(b.id)); },
     groups() { return categoryIds.map((id, i) => ({ id, label: this.copy.categories[i], projects: this.rankedProjects.filter(p => p.category === id) })); },
-    filters() { return [{ id: "all", label: this.copy.all }, ...this.groups.map((g, index) => ({ id: g.id, label: this.copy.filterNames[index] }))]; },
+    filters() { return [{ id: "all", label: this.copy.all, count: this.rankedProjects.length }, ...this.groups.map((g, index) => ({ id: g.id, label: this.copy.filterNames[index], count: g.projects.length }))]; },
     visibleGroups() { return this.selectedCategory === "all" ? [{ id: "all", label: this.copy.title, projects: this.rankedProjects }] : this.groups.filter(g => g.id === this.selectedCategory); },
     visibleCount() { return this.visibleGroups.reduce((sum, group) => sum + group.projects.length, 0); },
     activeDetail() { return this.activeProject ? this.detail(this.activeProject) : {}; },
@@ -190,10 +186,12 @@ export default {
 </script>
 
 <style scoped>
-.projects-intro { margin: 0 0 20px; color: #48627c; font-size: 14px; line-height: 1.6; text-align: center; }
 .project-filters { display: flex; width: fit-content; max-width: 100%; flex-wrap: wrap; justify-content: center; gap: 4px; padding: 5px; margin: 0 auto 30px; border: 1px solid #bdcede; border-radius: 999px; background: #e8f0f7; box-shadow: inset 0 1px 2px #ffffffb3; }
 .project-filters button { display: inline-flex; align-items: center; justify-content: center; min-height: 39px; padding: 8px 19px; border: 0; border-radius: 999px; background: transparent; color: #345675; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
 .project-filters button:hover { background: #d7e5f1; color: #163a66; }
+.project-filters button { gap: 7px; }
+.filter-count { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #d1e0ee; color: #244966; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.project-filters button[aria-pressed="true"] .filter-count { background: #ffffff26; color: #fff; }
 .project-filters button[aria-pressed="true"] { background: #163a66; color: #fff; box-shadow: 0 3px 8px #163a6629; }
 .project-filter-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .project-group { margin-bottom: 32px; }
@@ -209,12 +207,10 @@ export default {
 .project-reversed .project-media { grid-column: 2; grid-row: 1; }
 .project-reversed .project-card-content { grid-column: 1; grid-row: 1; }
 .project-card-content { display: flex; flex-direction: column; gap: 15px; min-width: 0; padding: 14px 0; text-align: left; }
-.project-card-top { display: flex; gap: 12px; align-items: center; color: #506981; font-size: 11px; flex-wrap: wrap; }
 .project-selected { color: #2c638e; font-weight: 700; }
 .project-card h4 { margin: 0; font-size: 23px; line-height: 1.35; overflow-wrap: anywhere; }
 .project-card h4 button { padding: 0; border: 0; background: none; color: #163a66; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .project-card-content > p { margin: 0; color: #405c76; font-size: 14px; line-height: 1.75; }
-.project-card-content > .project-outcome { color: #647689; font-size: 12px; line-height: 1.7; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: auto 0 0; list-style: none; }
 .project-tags li { max-width: 100%; padding: 4px 7px; border-radius: 4px; background: #eef3f8; color: #3d5c7a; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .project-card .project-tags, .project-card .project-actions { justify-content: flex-start; }
@@ -232,7 +228,6 @@ export default {
 .project-dialog { box-sizing: border-box; width: min(880px, calc(100% - 40px)); max-height: calc(100dvh - 40px); padding: 0; border: 1px solid #bdcddd; border-radius: 8px; background: #fff; color: #294963; overflow: auto; overscroll-behavior: contain; box-shadow: 0 24px 90px #0c22354d; }
 .project-dialog::backdrop { background: #122b43a8; backdrop-filter: blur(4px); }
 .project-dialog-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 20px 24px; }
-.project-dialog-header span { color: #567089; font-size: 12px; }
 .project-dialog-header h2 { margin: 5px 0 0; color: #173f66; font-size: 23px; line-height: 1.3; overflow-wrap: anywhere; }
 .project-icon-button { display: inline-grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; padding: 0; border: 1px solid #cbd7e3; background: #fff; border-radius: 6px; color: #254c71; cursor: pointer; }
 .project-gallery { background: #edf1f5; padding: 12px; }
@@ -246,10 +241,10 @@ export default {
 .project-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .project-gallery-caption { margin: 9px 0 0; font-size: 11px; color: #526981; text-align: center; }
 .project-dialog-body { padding: 24px; }
-.project-dialog-intro { margin: 0 0 22px; font-size: 15px; line-height: 1.7; color: #2c4c69; }
+.project-dialog-intro { margin: 0 0 22px; font-size: 14px; line-height: 1.75; color: #405c76; }
 .project-detail-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 26px; }
 .project-detail-sections h3 { margin: 0 0 6px; font-size: 14px; color: #1c466d; }
-.project-detail-sections p, .project-note { margin: 0; font-size: 13px; line-height: 1.7; }
+.project-detail-sections p, .project-note { margin: 0; font-size: 14px; line-height: 1.75; color: #405c76; }
 .project-note { border-left: 3px solid #b8cfe3; padding: 8px 13px; margin: 22px 0; color: #506880; }
 .project-dialog-body > .project-tags { margin-top: 22px; }
 .project-dialog-body > .project-actions { margin-top: 18px; }
@@ -263,7 +258,6 @@ export default {
   .project-card h4 { font-size: 21px; }
 }
 @media (max-width: 600px) {
-  .projects-intro { font-size: 13px; }
   .project-filters { gap: 3px; padding: 5px; border-radius: 24px; }
   .project-filters button { min-height: 38px; padding: 8px 13px; font-size: 12px; line-height: 1.5; }
   .project-group-heading h3 { font-size: 16px; }

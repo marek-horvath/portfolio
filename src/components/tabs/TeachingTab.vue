@@ -1,12 +1,11 @@
 <template>
   <div class="teaching-tab">
-    <h2>{{ copy.title }}</h2>
     <nav class="teaching-switch" :aria-label="copy.title">
       <button type="button" :aria-pressed="view === 'courses'" aria-controls="teaching-courses" @click="view = 'courses'">{{ copy.coursesLabel }}</button>
       <button type="button" :aria-pressed="view === 'supervision'" aria-controls="teaching-supervision" @click="view = 'supervision'">{{ copy.supervisionLabel }}</button>
     </nav>
     <section v-if="view === 'courses'" id="teaching-courses" class="teaching-section">
-      <header class="teaching-heading"><h3>{{ copy.overallTitle }}</h3><span>{{ copy.sinceLabel }}</span></header>
+      <header class="teaching-heading"><h3>{{ copy.overallTitle }}</h3></header>
       <ul class="current-courses">
         <li v-for="subject in copy.courseOverview" :key="subject" class="activity-card course-card">
           <BookOpen :size="20" :stroke-width="1.7" aria-hidden="true" /><span>{{ subject }}</span>
@@ -35,28 +34,28 @@
       </section>
 
       <section v-else id="teaching-supervision" class="teaching-section">
-        <header class="teaching-heading"><h3>{{ copy.supervisionLabel }}</h3><span>{{ copy.byYear }}</span></header>
         <nav class="supervision-years" :aria-label="copy.byYear">
           <button
-            v-for="year in copy.supervision"
+            v-for="year in supervisionFilters"
             :key="year.year"
             type="button"
             :aria-pressed="selectedYear === year.year"
             aria-controls="supervision-topics"
             @click="selectedYear = year.year"
           >
-            <strong>{{ year.year }}</strong>
-            <span>{{ year.workCount || year.topics.length }} {{ copy.workCountLabel }}</span>
+            <strong>{{ year.label }}</strong>
+            <span>{{ year.count }} {{ copy.workCountLabel }}</span>
           </button>
         </nav>
         <div id="supervision-topics" class="supervision-topics">
-          <header class="topics-heading">
-            <h4>{{ copy.topicsLabel }} · {{ activeYear.year }}</h4>
-            <span v-if="activeYear.workCount && activeYear.workCount !== activeYear.topics.length">{{ activeYear.topics.length }} {{ copy.topicCountLabel }} / {{ activeYear.workCount }} {{ copy.workCountLabel }}</span>
-          </header>
-          <ul class="topic-list">
-            <li v-for="topic in activeYear.topics" :key="`${activeYear.year}-${topic}`">{{ topic }}</li>
-          </ul>
+          <section v-for="year in visibleYears" :key="year.year" class="supervision-year" :aria-labelledby="`thesis-year-${year.year}`">
+            <header class="topics-heading">
+              <h3 :id="`thesis-year-${year.year}`">{{ year.year }}</h3>
+            </header>
+            <ul class="topic-list">
+              <li v-for="topic in year.topics" :key="`${year.year}-${topic}`">{{ topic }}</li>
+            </ul>
+          </section>
         </div>
       </section>
   </div>
@@ -69,8 +68,8 @@ import "../../styles/activityCards.css";
 const teachingCopy = {
   en: {
     title: "Teaching",
+    allLabel: "All",
     overallTitle: "Courses I've Taught",
-    sinceLabel: "Since 2021 · SK & EN",
     topicsLabel: "Thesis Topics",
     courseOverview: ["Python Programming", "C Programming", "Fundamentals of Algorithms and Programming", "User Interfaces & User Experience", "Database Systems", "Requirements Engineering", "Advanced Software Engineering", "Information Systems Security", "Current Trends in Informatics 1", "Current Trends in Informatics 2"],
     coursesLabel: "Courses",
@@ -81,7 +80,6 @@ const teachingCopy = {
     supervisionTitle: "Thesis Supervision (Topics)",
     courseCountLabel: "courses",
     workCountLabel: "works",
-    topicCountLabel: "unique topics",
     history: [
       {
         period: "Fall 2026",
@@ -255,8 +253,8 @@ const teachingCopy = {
   },
   sk: {
     title: "Výučba",
+    allLabel: "Všetky",
     overallTitle: "Predmety, ktoré som vyučoval",
-    sinceLabel: "Od roku 2021 · SK a EN",
     topicsLabel: "Témy záverečných prác",
     courseOverview: ["Programovanie v Pythone", "Programovanie v jazyku C", "Základy algoritmizácie a programovania", "Používateľské rozhrania a používateľská skúsenosť", "Databázové systémy", "Inžinierstvo požiadaviek", "Pokročilé softvérové inžinierstvo", "Bezpečnosť informačných systémov", "Aktuálne trendy v informatike 1", "Aktuálne trendy v informatike 2"],
     coursesLabel: "Predmety",
@@ -267,7 +265,6 @@ const teachingCopy = {
     supervisionTitle: "Vedenie záverečných prác (témy)",
     courseCountLabel: "predmetov",
     workCountLabel: "prác",
-    topicCountLabel: "jedinečných tém",
     history: [
       {
         period: "Jeseň 2026",
@@ -444,7 +441,7 @@ const teachingCopy = {
 export default {
   name: "TeachingTab",
   components: { BookOpen },
-  data() { return { view: "courses", selectedYear: "2027" }; },
+  data() { return { view: "courses", selectedYear: "all" }; },
   props: {
     language: {
       type: String,
@@ -452,7 +449,11 @@ export default {
     }
   },
   computed: {
-    activeYear() { return this.copy.supervision.find(year => year.year === this.selectedYear) || this.copy.supervision[0]; },
+    supervisionFilters() {
+      const years = this.copy.supervision.map(year => ({ year: year.year, label: year.year, count: year.workCount || year.topics.length }));
+      return [{ year: "all", label: this.copy.allLabel, count: years.reduce((sum, year) => sum + year.count, 0) }, ...years];
+    },
+    visibleYears() { return this.copy.supervision.filter(year => this.selectedYear === "all" || year.year === this.selectedYear); },
     copy() {
       return teachingCopy[this.language] || teachingCopy.en;
     }
@@ -467,7 +468,6 @@ export default {
 .teaching-switch button:focus-visible { outline: 3px solid #267dc5; outline-offset: 3px; }
 .teaching-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
 .teaching-heading h3 { margin: 0; color: #163a66; font-size: 16px; }
-.teaching-heading > span { color: #3d5874; font-size: 14px; font-weight: 500; }
 .current-courses { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 0; margin: 0; list-style: none; }
 .course-card { display: flex; gap: 14px; align-items: flex-start; font-size: 15px; line-height: 1.65; color: #244966; font-weight: 600; }
 .course-card > svg { flex-shrink: 0; color: #32678e; margin-top: 3px; }
@@ -559,18 +559,18 @@ export default {
   overflow-wrap: anywhere;
 }
 
-.supervision-years { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px; }
-.supervision-years button { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; padding: 17px 20px; border: 1px solid #bdcede; border-radius: 8px; background: #f7fbff; color: #345675; text-align: left; font: inherit; cursor: pointer; }
-.supervision-years button strong { font-size: 22px; color: #163a66; }
+.supervision-years { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 28px; }
+.supervision-years button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 9px 18px; border: 1px solid #bdcede; border-radius: 999px; background: #f7fbff; color: #345675; font: inherit; cursor: pointer; }
+.supervision-years button strong { font-size: 16px; color: #163a66; }
 .supervision-years button span { font-size: 14px; font-weight: 600; }
 .supervision-years button:hover { border-color: #46789f; background: #eaf2f8; }
 .supervision-years button[aria-pressed="true"] { background: #163a66; border-color: #163a66; color: #fff; }
 .supervision-years button[aria-pressed="true"] strong { color: #fff; }
 .supervision-years button:focus-visible { outline: 3px solid #267dc5; outline-offset: 3px; }
 .topics-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-.topics-heading h4 { margin: 0; font-size: 17px; color: #163a66; }
-.topics-heading > span { color: #345675; font-size: 14px; font-weight: 500; }
+.topics-heading h3 { margin: 0; font-size: 18px; color: #163a66; }
+.supervision-year + .supervision-year { margin-top: 32px; }
 .topic-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 30px; padding: 0; margin: 0; list-style: none; }
 .topic-list li { padding: 14px 0; border-top: 1px solid #cddce8; color: #294d6b; font-size: 15px; line-height: 1.65; overflow-wrap: anywhere; }
-@media (max-width: 700px) { .supervision-years { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .topic-list { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .supervision-years { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; } .supervision-years button { padding: 9px 12px; gap: 8px; } .supervision-years button:first-child { grid-column: 1 / -1; justify-self: center; min-width: 50%; } .topic-list { grid-template-columns: 1fr; } }
 </style>

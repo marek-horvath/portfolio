@@ -33,7 +33,7 @@
         :aria-pressed="selectedSection === filter.id"
         aria-controls="publication-results"
         @click="selectSection(filter.id)"
-      >{{ filter.label }}</button>
+      >{{ filter.label }} <span class="filter-count">{{ filter.count }}</span></button>
     </nav>
     <p class="publication-filter-status" role="status">{{ visiblePublicationCount }} {{ copy.resultsLabel }}</p>
     <div id="publication-results" class="pub-sections">
@@ -556,8 +556,8 @@ export default {
     },
     publicationFilters() {
       return [
-        { id: "all", label: this.copy.allLabel },
-        ...this.localizedPublicationSections.map(section => ({ id: section.id, label: this.copy.filterTitles[section.id] }))
+        { id: "all", label: this.copy.allLabel, count: this.localizedPublicationSections.reduce((sum, section) => sum + section.items.length, 0) },
+        ...this.localizedPublicationSections.map(section => ({ id: section.id, label: this.copy.filterTitles[section.id], count: section.items.length }))
       ];
     },
     visiblePublicationSections() {
@@ -711,6 +711,9 @@ export default {
 }
 
 .publication-filters button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   min-height: 39px;
   padding: 8px 15px;
   border: 0;
@@ -724,6 +727,8 @@ export default {
 }
 
 .publication-filters button:hover { background: #d7e5f1; color: #163a66; }
+.filter-count { display: inline-flex; align-items: center; justify-content: center; min-width: 24px; height: 24px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #d1e0ee; color: #244966; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.publication-filters button[aria-pressed="true"] .filter-count { background: #ffffff26; color: #fff; }
 .publication-filters button[aria-pressed="true"] { background: #163a66; color: #fff; box-shadow: 0 3px 8px #163a6629; }
 .publication-filters button:focus-visible { outline: 3px solid #267dc5; outline-offset: 3px; }
 .publication-filter-status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
